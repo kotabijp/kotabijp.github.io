@@ -102,6 +102,21 @@ header { padding-block: 18px; }
 .stat strong { display: block; font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .stat span { color: var(--muted); font-size: .95rem; }
 .catatan { margin-top: 12px; font-size: .85rem; color: var(--muted); }
+.baru { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .baru { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .baru { grid-template-columns: 1fr; } }
+.baru .card { display: grid; gap: 10px; align-content: start; }
+.baru .ikon { font-size: 1.8rem; line-height: 1; }
+.baru h3 { margin: 0; font-size: 1.15rem; }
+.baru p { margin: 0; }
+.tag { justify-self: start; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  border: 2px solid var(--line); border-radius: 999px; padding: .2em .8em; }
+.tag.gratis { background: var(--yel); color: #222122; border-color: #222122; }
+.tag.member { background: var(--ink); color: var(--bg); }
+.baru .sorot { box-shadow: 8px 8px 0 var(--yel); }
+.pita { display: inline-flex; gap: .5em; align-items: center; font-weight: 800; font-size: .95rem; border: 2px solid var(--line);
+  border-radius: 999px; padding: .4em 1em; background: var(--card); }
+.pita b { background: var(--yel); color: #222122; border-radius: 999px; padding: .05em .6em; font-size: .75rem; letter-spacing: .08em; }
 
 /* pilar */
 .pilar { display: grid; gap: 20px; }
@@ -181,6 +196,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <a class="btn btn-ghost" href="#mulai">Cara mulai</a>
     </div>
     <p class="muted" style="font-size:.95rem">Gratis sampai N5. Tanpa kartu kredit.</p>
+    <a class="pita" href="#baru"><b>BARU</b> Arti kosakata Pengenalan &amp; N5 kini gratis</a>
   </div>
 
   <figure class="card bedah" style="margin:0" aria-label="Contoh fitur Bedah">
@@ -200,12 +216,51 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 </div>
 
 <div class="stats" aria-label="Kotabi dalam angka">
-  <div class="stat"><strong>590 ribu+</strong><span>kalimat asli dari anime</span></div>
-  <div class="stat"><strong>1.522</strong><span>episode dari 68 judul anime</span></div>
+  <div class="stat"><strong>649 ribu+</strong><span>kalimat asli dari anime</span></div>
+  <div class="stat"><strong>1.669</strong><span>episode dari 75 judul anime</span></div>
   <div class="stat"><strong>10.670</strong><span>kata dengan arti bahasa Indonesia</span></div>
   <div class="stat"><strong>1.184</strong><span>pola grammar N5–N1</span></div>
 </div>
 <p class="catatan">Angka per November 2026, terus bertambah.</p>
+
+<section id="baru">
+  <div class="section-head">
+    <span class="label" style="justify-self:start">Baru di Kotabi</span>
+    <h2>Siap ujian JLPT, tanpa belajar sendirian</h2>
+  </div>
+  <div class="baru">
+    <article class="card sorot">
+      <span class="ikon">📖</span><span class="tag gratis">Gratis</span>
+      <h3>Arti kosakata Pengenalan &amp; N5</h3>
+      <p>Semua kosakata unit Pengenalan dan N5 di <code>/silabus</code> kini tampil lengkap dengan artinya, untuk semua warga.</p>
+    </article>
+    <article class="card">
+      <span class="ikon">🎯</span><span class="tag member">Member</span>
+      <h3>Simulasi JLPT kapan saja</h3>
+      <p>N5 sampai N3: format, waktu, dan skor seperti ujian asli, lengkap dengan pembahasan. Ulangi sampai siap.</p>
+    </article>
+    <article class="card">
+      <span class="ikon">⚔️</span><span class="tag gratis">Gratis</span>
+      <h3>Duel Kanji Rabu</h3>
+      <p>Tiap Rabu 20.00 WIB: 15 kanji N5–N4, ketik bacaannya, yang tercepat dapat poin. Juaranya diumumkan.</p>
+    </article>
+    <article class="card">
+      <span class="ikon">🏁</span><span class="tag gratis">Gratis</span>
+      <h3>Taklukkan deck &amp; Balapan</h3>
+      <p>Kuasai satu deck sampai habis, progres tersimpan. Atau main bareng: siapa duluan 10 poin, dia juara.</p>
+    </article>
+    <article class="card">
+      <span class="ikon">🪪</span><span class="tag gratis">Gratis</span>
+      <h3>Kartu Belajar</h3>
+      <p>Rekap belajarmu 30 hari terakhir dalam satu gambar. Tinggal bagikan ke teman.</p>
+    </article>
+    <article class="card">
+      <span class="ikon">🎬</span><span class="tag member">Member</span>
+      <h3>Klip adegan anime asli</h3>
+      <p>Dengar kalimat contoh langsung dari adegannya: suara tokoh, nada, dan ekspresinya. Mulai dari Shirokuma Cafe, judul lain terus ditambah.</p>
+    </article>
+  </div>
+</section>
 
 <section id="kenapa">
   <div class="section-head">
@@ -228,7 +283,8 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <p>Naik gelar lewat ujian, dari <strong>Commoner</strong> sampai <strong>Emperor</strong>. Ada 16 gelar, semua ujiannya gratis.</p>
       <ul class="titik">
         <li>Silabus berurutan dari Pengenalan (kana) sampai N1</li>
-        <li>Kuis dan latihan tiap hari, plus Duel Kanji Rabu dan Tryout JLPT Sabtu pukul 20.00 WIB (mulai 18 dan 21 November 2026)</li>
+        <li>Kuis dan latihan tiap hari, plus Duel Kanji Rabu dan Tryout JLPT Sabtu pukul 20.00 WIB (mulai 5 Desember 2026)</li>
+        <li>Mogi Shiken: ujian percobaan JLPT serentak menjelang JLPT, lengkap dengan 聴解 dan pembahasan (berikutnya menjelang JLPT Juli 2027)</li>
         <li>Catat tontonan dan bacaanmu dengan <code>/log</code></li>
       </ul>
     </article>
@@ -260,9 +316,9 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <div class="card">
       <h3>Gratis untuk semua</h3>
       <ul class="titik">
-        <li>Silabus Pengenalan dan N5 lengkap, plus 2 unit pertama tiap level N4–N1</li>
+        <li>Silabus Pengenalan dan N5 lengkap, termasuk arti kosakata, plus 2 unit pertama tiap level N4–N1</li>
         <li>Semua ujian gelar, Commoner sampai Emperor</li>
-        <li>Latihan <code>/kuis</code> semua level (termasuk 🏁 Taklukkan deck: kuasai satu deck sampai habis, progres tersimpan), Duel Kanji Rabu, dan Tryout JLPT Sabtu</li>
+        <li>Latihan <code>/kuis</code> semua level (termasuk 🏁 Taklukkan deck: kuasai satu deck sampai habis, progres tersimpan), Duel Kanji Rabu, Tryout JLPT Sabtu, dan Mogi Shiken (ujian percobaan JLPT serentak, termasuk pembahasan)</li>
         <li>Deck khusus <code>/kuis</code> (Kanken 4級 ke atas, Kata sulit, Nama Jepang): contoh seperempat deck, maks. 50 kartu</li>
         <li>Kamus: daftar kata, plus 10 layar detail per hari</li>
         <li>Catatan belajar <code>/log</code>, statistik, target, dan peringkat</li>
@@ -274,12 +330,14 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
         <li>Silabus N4 sampai N1 lengkap, termasuk kuis unit dan Hafalkan</li>
         <li>Kamus tanpa batas: arti di daftar, cari lewat arti Indonesia</li>
         <li>Hafalanku: kata yang kamu simpan diulang tepat sebelum lupa</li>
+        <li>Klip adegan anime asli di kalimat contoh, 50 per hari (judul terus ditambah)</li>
         <li>Deck khusus <code>/kuis</code> lengkap</li>
+        <li>Simulasi JLPT kapan saja, N5 sampai N3: format, waktu, dan skor seperti ujian asli, dengan pembahasan</li>
         <li>Ulang ujian gelar lebih cepat: sampai Minggu, bukan 7 hari</li>
         <li>Member Area: lounge, deck-requests, immersion-race</li>
         <li>Ekspor riwayat <code>/log</code> dan role warna sendiri (role warna khusus member berbayar, bukan trial)</li>
       </ul>
-      <p class="muted" style="font-size:.95rem">Paket dan harga terbaru: ketik <code>/info member-reguler</code> atau <code>/subscribe</code> di server. Mau coba dulu? <code>/trial</code> membuka fitur member 5 hari gratis, sekali per 180 hari. Syaratnya akun Discord minimal 3 hari dan sudah mulai belajar, misalnya lulus 1 unit <code>/silabus</code>.</p>
+      <p class="muted" style="font-size:.95rem">Paket dan harga terbaru: ketik <code>/info member-reguler</code> atau <code>/subscribe</code> di server. Mau coba dulu? <code>/trial</code> membuka fitur member 5 hari gratis (klip anime 5 per hari), sekali per 180 hari. Syaratnya akun Discord minimal 3 hari dan sudah mulai belajar, misalnya lulus 1 unit <code>/silabus</code>.</p>
     </div>
   </div>
 </section>
@@ -403,22 +461,27 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <div class="section-head">
     <span class="label" style="justify-self:start">Privasi</span>
     <h2>Data apa yang disimpan Kotabi</h2>
-    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 12 November 2026</p>
+    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 3 Desember 2026</p>
   </div>
   <div class="ketentuan">
 <h3>Yang disimpan</h3>
 <ul>
 <li>ID dan nama Discord-mu, supaya progres dan membership tercatat atas namamu.</li>
-<li>Progres belajar: unit silabus, hasil ujian gelar, catatan <code>/log</code> beserta targetmu, pesan yang kamu simpan dengan 🔖, kartu Hafalanku beserta jadwal ulang dan pengingatnya (kalau kamu nyalakan), pilihan font kuis, kartu deck yang sudah kamu kuasai di 🏁 Taklukkan deck (bukan jawabanmu per soal), catatan kuis harian (jumlah soal yang kamu jawab, yang benar, dan poinnya per level per hari, disimpan 13 bulan; 10 besar mingguan &amp; bulanan diumumkan di #quiz-arena dengan nama dan poinnya), keikutsertaanmu di tantangan Kata hari ini, hasil Tryout Sabtu (skor dan lama mengerjakan, disimpan 90 hari; 10 besar tiap level diumumkan di #general dengan nama dan skornya), dan poin musim Duel Kanji Rabu &amp; Tryout Sabtu (poin tiap acara yang kamu ikuti, disimpan 12 bulan; juara dan papan musim bulanan diumumkan di #general dengan nama dan poinnya).</li>
-<li>Kuis yang sedang berjalan (soal, skor, dan pesertanya), supaya bisa dilanjutkan kalau bot dimulai ulang. Dihapus saat kuisnya selesai; kuis yang terhenti dan tidak dilanjutkan dibuang saat bot dimulai ulang setelah lewat 24 jam.</li>
-<li>Riwayat kamus: 10 entri terakhir yang kamu buka di tiap kamus (<code>/kotoba</code>, <code>/kanji</code>, <code>/bunpou</code>), hanya untuk saran di kolom pencarianmu sendiri. Kata yang kamu ketik di kolom pencarian tidak disimpan.</li>
-<li>Catatan jatah kamus: berapa layar detail dan halaman daftar kamus yang kamu buka tiap jam, bukan kata apa yang kamu buka. Disimpan 7 hari, untuk jatah harian gratis dan mencegah isi kamus disalin besar-besaran. Kalau polanya tidak wajar (ratusan dalam sehari), staff diberi tahu.</li>
+<li>Progres belajar: unit silabus, hasil ujian gelar, catatan <code>/log</code> (termasuk apakah dicatat lewat DM, karena catatan lewat DM sejak 20 November 2026 tidak masuk leaderboard) beserta targetmu, pesan yang kamu simpan dengan 🔖, kartu Hafalanku beserta jadwal ulang, riwayat ulangannya (kapan tiap kartu kamu ulang dan tombol yang kamu pilih, untuk mengatur jadwal; ikut terhapus saat kartunya kamu keluarkan), dan pengingatnya (kalau kamu nyalakan), jam dan hari pengingat belajar 🔔 (kalau kamu nyalakan) beserta waktu DM pengingat terakhir dan berapa kali berturut-turut belum kamu tanggapi (setelah 7 kali, pengingat mati sendiri), pilihan font kuis, kartu deck yang sudah kamu kuasai di 🏁 Taklukkan deck (bukan jawabanmu per soal), catatan kuis harian (jumlah soal yang kamu jawab, yang benar, dan poinnya per level per hari, beserta lama kamu menjawab benar dan rekor benar berturut-turut untuk Kartu Belajar, disimpan 13 bulan, sesudah itu yang tersisa hanya jumlah poin dan jawaban benarmu tanpa tanggal, untuk peringkat sepanjang masa; poin minggu ini tampil di #leaderboard, dan juara mingguan &amp; bulanan diumumkan di #honor-board, dengan nama dan poinnya), keikutsertaanmu di Kata hari ini (apakah kata yang kamu dengar benar, berapa kali kamu mencoba, dan hasil langkah artinya: diterima, kamu nilai sama/beda, atau dilewati, disimpan 13 bulan, sesudah itu yang tersisa hanya jumlah hari kamu ikut dan berapa yang benar, tanpa tanggal, untuk peringkat sepanjang masa; teks yang kamu ketik tidak disimpan; ikut tidaknya kamu membuat kalimat tantangan, tanpa isi kalimatnya) dan Pola hari ini (pilihan jawabanmu, apakah benar, dan tanggal kamu menjawab, disimpan 13 bulan), hasil Tryout Sabtu (skor dan lama mengerjakan, disimpan 90 hari; 10 besar tiap level diumumkan di #quiz-exam dengan nama dan skornya), dan poin musim Duel Kanji Rabu &amp; Tryout Sabtu (poin tiap acara yang kamu ikuti, disimpan 12 bulan; juara tiap acara dan papan musim diumumkan di channel acaranya (#quiz-arena untuk Duel, #quiz-exam untuk Tryout), dan 3 besar musim tiap bulan di #honor-board, dengan nama dan poinnya), riwayat Simulasi JLPT (skor dan jumlah benar per jenis soal, beserta soal yang sudah kamu kerjakan supaya simulasi berikutnya memakai soal lain; disimpan 12 bulan, tidak diumumkan), dan hasil Mogi Shiken (skor total dan per bagian, perkiraan lulus, dan jumlah benar per jenis soal, untuk dibandingkan dengan Mogi berikutnya; disimpan 12 bulan; 10 besar tiap level diumumkan di #honor-board dengan nama dan skornya).</li>
+<li>Klip anime di <code>/reibun</code> (member): kalimat yang klipnya kamu putar dan waktunya, untuk menghitung jatah klip harian dan batas per menit, disimpan 3 hari; juga pilihan sakelar 🎬 Klip-mu (nyala/mati), setelan 🎧 Dengar dulu (nyala/mati), dan berapa kali catatan cara mematikan klip sudah tampil.</li>
+<li>Kuis yang sedang berjalan (soal, skor, dan pesertanya, termasuk siapa yang minta ikut atau diajak ikut), supaya bisa dilanjutkan kalau bot dimulai ulang. Dihapus saat kuisnya selesai; kuis yang terhenti dan tidak dilanjutkan dibuang saat bot dimulai ulang setelah lewat 24 jam.</li>
+<li>Simulasi JLPT dan Mogi Shiken yang sedang atau baru kamu kerjakan: soal dan jawabanmu per soal, supaya bisa dilanjutkan dan pembahasannya bisa dibuka lagi. Dihapus 30 hari setelah dimulai.</li>
+<li>Pendaftaran Mogi Shiken: level, nomor peserta, dan ruang ujianmu, untuk membuat ruang ujian dan mengirim satu DM pengingat sehari sebelumnya. Dihapus setelah hasilnya diumumkan. Namamu juga tampil di daftar <b>Sudah daftar</b> pada pengumuman pendaftaran (tanpa level dan nomor pesertamu); <b>Batal daftar</b> menghapusnya dari daftar itu, dan daftar itu tetap di pengumuman setelah hasilnya keluar.</li>
+<li><b>Riwayat pencarian kamus:</b> kata yang kamu cari dan buka di kamus Kotabi, untuk saran pencarianmu (kata yang terakhir kamu buka muncul saat kolom pencarian masih kosong), untuk menampilkan kata yang paling sering kamu buka di menu Kamus (hanya untukmu), dan untuk memilih materi belajar serta konten Kotabi. Disimpan 12 bulan, lalu hanya tersisa sebagai hitungan gabungan tanpa nama. Tidak dijual atau dibagikan, dan ikut terhapus kalau kamu minta hapus data.</li>
+<li>Catatan jatah kamus: berapa layar detail dan halaman daftar kamus yang kamu buka tiap jam (jumlahnya saja). Disimpan 7 hari, untuk jatah harian gratis dan mencegah isi kamus disalin besar-besaran. Kalau polanya tidak wajar (ratusan dalam sehari), staff diberi tahu.</li>
 <li>Laporan kesalahan yang kamu kirim lewat tombol ⚠️ (kamus, contoh kalimat, soal kuis): entri yang dilaporkan, isi laporan, dan usulanmu, supaya staff bisa memperbaikinya dan mengabarimu hasilnya.</li>
+<li>Saran yang kamu kirim lewat tombol <b>Kirim ke staf</b>: isi, topik, ID Discord-mu, pilihanmu soal nama dan kabar, status saranmu, dan catatan staf, supaya staf bisa menindaklanjuti dan bot bisa mengabarimu. Saranmu masuk ke thread di channel staf. Kalau kamu memilih tanpa nama, staf tidak melihat nama atau ID-mu; ID-mu tetap disimpan untuk batas 3 saran per hari dan untuk mengirim kabar, dan hanya bisa dilihat pemilik dan admin Kotabi lewat database bila ada penyalahgunaan. Saran beserta thread-nya dihapus 12 bulan setelah saranmu ditutup (Selesai atau Tidak dikerjakan), atau 12 bulan setelah dikirim kalau belum ditutup.</li>
 <li>Role yang kamu pegang, supaya kembali kalau kamu keluar lalu masuk lagi, dan role warna buatanmu (member berbayar).</li>
-<li>Ruang latihan dan bilik ujian milikmu (thread di server), supaya dipakai lagi.</li>
+<li>Ruang latihan dan bilik ujian milikmu (thread di server), supaya dipakai lagi. Ruang ujian Mogi Shiken, ruang Tryout Sabtu, dan ruang Simulasi JLPT adalah thread pribadi di #quiz-exam yang hanya bisa dilihat kamu dan staff. Ruang latihan biasa ada di forum yang terbuka, jadi warga lain tetap bisa membuka dan menonton kuismu di sana. Ruang Simulasi dipakai lagi untuk simulasi berikutnya; catatan ruang Tryout dihapus setelah hasilnya diumumkan.</li>
 <li>Skor papan apresiasi: jumlah reaksi 🧎 di pesanmu.</li>
-<li>Tanggal kamu bergabung ke server, untuk menyambut warga baru dan mengingatkan sekali kalau belum mencoba bot.</li>
-<li>Catatan pemakaian bot: nama perintah yang kamu pakai (misalnya <code>/kotoba</code>) dan waktunya, bukan kata yang kamu cari. Disimpan 90 hari.</li>
+<li>Tanggal kamu bergabung ke server, untuk menyambut warga baru, mengingatkan sekali kalau belum mencoba bot, menentukan siapa yang masuk bagian Bintang baru di #leaderboard (30 hari pertama), dan memberi role 【開拓者】 Pioneer (pertama kali bergabung sebelum 1 Januari 2027 dan pernah belajar).</li>
+<li>Level awal yang kamu pilih di <b>Mulai di sini</b> (dari nol, sudah hafal kana, N5–N4, atau N3 ke atas) dan kapan kamu memilihnya, supaya langkah pertama dan urutan belajarmu pas. Bisa kamu ganti kapan saja. Tidak diumumkan dan tidak tampil di profil Discord-mu.</li>
+<li>Catatan pemakaian bot: nama perintah yang kamu pakai (misalnya <code>/kotoba</code>) dan nama tombol, menu, atau formulir bot yang kamu tekan (misalnya Mulai di sini), beserta waktunya. Disimpan 90 hari. Kata yang kamu cari, yang kamu ketik di formulir, dan pilihanmu di menu tidak ada di catatan ini (kata yang kamu cari ada di riwayat pencarian kamus di atas). Tombol dan formulir Feedback (dulu Kritik &amp; saran) hanya tercatat sebagai klik, tanpa nama.</li>
 <li>Kelas intensif yang kamu minati lewat tombol 🔔 Kabari kelas intensif. Dihapus setelah kamu dikabari bahwa kelasnya dibuka (satu DM), atau saat kamu membatalkannya.</li>
 <li>Status dan riwayat membership, termasuk klaim <code>/trial</code>.</li>
 <li>Data pembelian: paket, nominal, bank/e-wallet pengirim, dan tautan gambar bukti bayar yang kamu kirim, beserta "sidik jari" gambarnya untuk mendeteksi bukti yang dipakai ulang.</li>
@@ -426,14 +489,14 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 <h3>Yang tidak disimpan</h3>
 <ul>
 <li>Password, nomor kartu, atau data login apa pun.</li>
-<li>Isi obrolan biasa. Bot membaca pesan hanya untuk mengenali yang dibutuhkan fiturnya, tanpa menyimpan isinya: jawaban dan perintah kuis yang kamu ketik, kalimat tantangan Kata hari ini, pesan pertamamu di #general (untuk menyapa warga baru), dan hasil kuis dari bot kuis lain di server.<small>Pengecualian: pesan yang disimpan dengan 🔖, olehmu atau warga lain, tersimpan di simpanan orang yang menyimpannya.</small></li>
+<li>Isi obrolan biasa. Bot membaca pesan hanya untuk mengenali yang dibutuhkan fiturnya, tanpa menyimpan isinya: jawaban dan perintah kuis yang kamu ketik, jawaban yang kamu ketik di formulir Kata hari ini, kalimat tantangan Kata hari ini di thread 💬 Bahas, pesan pertamamu di #general (untuk menyapa warga baru), dan hasil kuis dari bot kuis lain di server. Pesan yang kamu ketik di latihan Solo orang lain selama kuisnya berjalan dihapus bot tanpa disimpan, karena latihan Solo hanya untuk ditonton.<small>Pengecualian: pesan yang disimpan dengan 🔖, olehmu atau warga lain, tersimpan di simpanan orang yang menyimpannya.</small></li>
 </ul>
 <h3>Untuk apa</h3>
 <ul>
-<li>Hanya untuk menjalankan fitur belajar dan membership.</li>
-<li>Statistik server. Yang ditampilkan ke umum hanya angka gabungan tanpa nama, misalnya jumlah orang yang belajar minggu ini.</li>
-<li>Yang memang untuk dilihat warga lain tampil dengan namamu: catatan <code>/log</code> di #immersion-log, kelulusan ujian gelar (#honor-board dan #general), member baru (#honor-board), hasil Tryout, juara Duel, dan peserta Kata hari ini (#general), serta papan apresiasi, peringkat <code>/log</code>, dan daftar pemegang gelar.</li>
-<li>Pemilik dan admin Kotabi bisa melihat ringkasan pemakaian per warga (perintah yang dipakai dan kapan), misalnya untuk membantu warga baru yang belum mencoba bot.</li>
+<li>Untuk menjalankan fitur belajar dan membership, dan memilih materi belajar serta konten Kotabi dari hitungan gabungan.</li>
+<li>Statistik server. Yang ditampilkan ke umum hanya angka gabungan tanpa nama, misalnya jumlah orang yang belajar minggu ini. Analisis soal Mogi Shiken (berapa persen peserta menjawab benar tiap soal dan pilihan mana yang dipilih) juga hanya angka gabungan, untuk memperbaiki mutu soal dan ditampilkan di pembahasan peserta Mogi, hanya bila peserta level itu minimal 5 orang supaya pilihan seseorang tidak bisa ditebak. Begitu juga angka Pola hari ini di #quiz-daily: jumlah yang menjawab, lalu persen benar dan pilihan salah yang paling sering dipilih hanya bila yang menjawab minimal 5 orang. Untuk tiap soal kuis, bot juga menghitung berapa kali soal itu dijawab dan berapa yang benar, tanpa nama, lalu menampilkan persennya di hasil soal setelah soal itu dijawab minimal 20 kali.</li>
+<li>Yang memang untuk dilihat warga lain tampil dengan namamu: catatan <code>/log</code> di #immersion-log, kelulusan ujian gelar (#honor-board dan #general), pendaftar Mogi Shiken (daftar <b>Sudah daftar</b>), hasil Tryout dan Mogi Shiken, papan #leaderboard dan juara di #honor-board (termasuk <b>Lihat lengkap</b>: per minggu, per bulan, dan sepanjang masa; poin kuis; poin <code>/log</code>, tanpa catatan yang kamu kirim lewat DM sejak 20 November 2026; poin Kata hari ini (ikut 1, kata yang didengar benar 2) dan jumlah hari kamu membuat kalimat; di 30 hari pertamamu, jumlah hari kamu aktif belajar: kuis, <code>/log</code>, Kata hari ini, unit silabus, dan ujian gelar; dan, di juara bulanan, poin musim Duel &amp; Tryout), juara dan semua peserta Duel, kuis yang sedang kamu kerjakan di papan #quiz-live (jenis kuis, nomor soal, kecepatan, dan benar beruntun; untuk ujian gelar, Tryout, Simulasi JLPT, dan Mogi Shiken hanya jenis dan nomor soalnya, tanpa skor), permintaan ikut dan ajakan ikut di ruang kuis, baris <b>sedang menonton</b> di ruang kuis kalau kamu mengetik di latihan Solo orang lain (sekali per kuis), Kata hari ini (#quiz-daily: daftar yang sudah menjawab beserta hari beruntunnya, tanpa benar/salahmu; kalimat yang kamu tulis sendiri di thread 💬 Bahas; dan 3 besar tiap Senin (poin dan jumlah hari membuat kalimat); jawabanmu sendiri tidak pernah ditampilkan, hanya angka gabungan mulai 5 penjawab), dan Pola hari ini (#quiz-daily: daftar yang sudah menjawab beserta hari beruntunnya, tanpa benar/salahmu), serta papan apresiasi, peringkat <code>/log</code>, daftar pemegang gelar, dan role 【開拓者】 Pioneer di profilmu (tanda bahwa kamu bergabung sebelum 1 Januari 2027 dan pernah belajar). Kartu belajarmu (nama, foto profil, gelar, dan angka belajar) hanya tampil di channel kalau kamu sendiri menekan <b>Bagikan ke channel</b>; begitu juga kartu peserta Mogi Shiken.</li>
+<li>Pemilik dan admin Kotabi bisa melihat ringkasan pemakaian per warga (perintah dan tombol yang dipakai dan kapan), misalnya untuk membantu warga baru yang belum mencoba bot. Kata yang dicari di kamus hanya mereka lihat sebagai jumlah orang per kata, tanpa nama; kata yang dicari kurang dari 3 orang tidak ditampilkan.</li>
 <li>Tidak dijual dan tidak dipakai untuk iklan.</li>
 <li>Bukti bayar hanya dilihat staff yang memverifikasi pembayaran.</li>
 </ul>
@@ -442,6 +505,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 <li>Discord, tempat Kotabi berjalan.</li>
 <li>Bot kuis lain yang juga ada di server, untuk sebagian latihan. Laporan hasil kuis lewat bot itu tersimpan di situs penyedianya.</li>
 <li>Pencarian judul saat <code>/log</code> (AniList, VNDB, TMDB). Yang dikirim hanya kata yang kamu ketik.</li>
+<li>Pertanyaan di #announcements memakai poll Discord: pilihanmu bisa dilihat warga lain, dan bot Kotabi tidak menyimpannya.</li>
 </ul>
 <h3>Keamanan</h3>
 <ul>
@@ -449,10 +513,11 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 </ul>
 <h3>Menghapus data</h3>
 <ul>
-<li>Minta ke staff di server. Data progres, simpanan (termasuk Hafalanku, riwayat kamus, dan minat kelas intensif), dan catatan pemakaianmu dihapus.</li>
+<li>Minta ke staff di server. Data progres, simpanan (termasuk Hafalanku, riwayat pencarian kamus, dan minat kelas intensif), dan catatan pemakaianmu dihapus.</li>
 <li>Data pembelian dan membership, termasuk klaim <code>/trial</code>, tetap disimpan sebagai bukti transaksi dan supaya trial tidak bisa diambil ulang.</li>
-<li>Sebagai pengaman, catatan jatah kamus 7 hari terakhir dan masa tunggu ujian gelar yang masih berjalan juga tetap disimpan. Catatan jatah kamus terhapus sendiri setelah 7 hari.</li>
-<li>Laporan kesalahan yang pernah kamu kirim dan hitungan ujian gelar untuk statistik tetap ada, tanpa namamu.</li>
+<li>Sebagai pengaman, catatan jatah kamus 7 hari terakhir, catatan jatah klip anime 3 hari terakhir, dan masa tunggu ujian gelar yang masih berjalan juga tetap disimpan. Catatan jatah kamus terhapus sendiri setelah 7 hari, catatan jatah klip setelah 3 hari.</li>
+<li>Laporan kesalahan yang pernah kamu kirim, hitungan ujian gelar untuk statistik, hitungan gabungan pencarian kamus, dan hitungan benar per soal kuis tetap ada, tanpa namamu.</li>
+<li>Saran yang pernah kamu kirim lewat Kirim ke staf tetap ada untuk staf, tapi ID-mu dilepas dari saran itu, jadi bot tidak lagi bisa mengabarimu. Kalau saran itu kamu kirim dengan nama, namamu dihapus dari saran di thread staf.</li>
 <li>Yang tidak ikut terhapus: role di Discord dan role warnamu (dicabut terpisah kalau perlu), serta pesanmu yang disimpan warga lain dengan 🔖 (itu simpanan mereka).</li>
 <li>Cadangan database yang dibuat sebelum penghapusan masih memuat datamu sampai cadangan itu dihapus (paling lama 12 bulan), dan hanya dipegang pemilik Kotabi.</li>
 </ul>
