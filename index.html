@@ -74,7 +74,7 @@ header { padding-block: 18px; }
 @media (prefers-color-scheme: dark) { .logo { background: none; color: var(--yel); } }
 .nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-weight: 700; font-size: .95rem; }
 .nav-links a { text-decoration: none; }
-@media (max-width: 560px) { .nav-links { display: none; } }
+@media (max-width: 560px) { .nav-links { gap: 14px; font-size: .9rem; } .nav-links a:not(.hp) { display: none; } .nav-links a { padding-block: 10px; } }
 .nav-links a:hover { text-decoration: underline; text-decoration-color: var(--yel); text-decoration-thickness: 3px; }
 
 /* hero */
@@ -150,6 +150,14 @@ summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
 details[open] summary::after { content: "−"; }
 details > div { padding-bottom: 16px; display: grid; gap: 8px; }
 
+/* Ketentuan & Privasi terlipat: isi section tidak diubah, hanya dibungkus */
+.lipat { margin-top: 16px; }
+.lipat > summary { font-size: 1.15rem; }
+.lipat > section { padding-block: 8px 28px; }
+.lipat .ketentuan { border: 0; padding: 0; border-top: 2px dashed var(--line); padding-top: 20px; border-radius: 0; }
+.tombol { background: var(--yel); color: #222122; border-radius: 8px; padding: 0 .35em; white-space: nowrap; }
+@media print { .lipat { border: 0; padding: 0; } .lipat > summary::after { content: none; } }
+
 /* ketentuan */
 .ketentuan { columns: 2 320px; column-gap: 40px; background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 28px; }
 .ketentuan h3 { break-after: avoid; margin: 18px 0 8px; font-size: 1.05rem; }
@@ -179,8 +187,9 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <div class="nav-links">
       <a href="#kenapa">Kenapa Kotabi</a>
       <a href="#mulai">Cara mulai</a>
-      <a href="#faq">Tanya jawab</a>
-      <a href="#ketentuan">Ketentuan</a>
+      <a class="hp" href="#faq">Tanya jawab</a>
+      <a class="hp" href="#ketentuan">Ketentuan</a>
+      <a class="hp" href="#privasi">Privasi</a>
     </div>
   </nav>
 </header>
@@ -200,18 +209,18 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   </div>
 
   <figure class="card bedah" style="margin:0" aria-label="Contoh fitur Bedah">
-    <span class="sumber">🎬 <span class="jp">葬送のフリーレン</span> · Ep. 6 · 18:28</span>
-    <span class="kalimat jp">あまり時間がないからな</span>
+    <span class="sumber">🎬 <span class="jp" lang="ja">葬送のフリーレン</span> · Ep. 6 · 18:28</span>
+    <span class="kalimat jp" lang="ja">あまり時間がないからな</span>
     <span>“Soalnya waktunya nggak banyak.”</span>
     <div class="chips" aria-label="Kalimat dipotong per kata, partikel, dan pola">
-      <span class="chip pola"><b>あまり</b><small>pola ①</small></span>
-      <span class="chip"><b>時間</b><small>kata</small></span>
-      <span class="chip pola"><b>が</b><small>pola</small></span>
-      <span class="chip pola"><b>ない</b><small>pola ①</small></span>
-      <span class="chip pola"><b>から</b><small>pola</small></span>
-      <span class="chip partikel"><b>な</b><small>partikel</small></span>
+      <span class="chip pola"><b lang="ja">あまり</b><small>pola ①</small></span>
+      <span class="chip"><b lang="ja">時間</b><small>kata</small></span>
+      <span class="chip pola"><b lang="ja">が</b><small>pola</small></span>
+      <span class="chip pola"><b lang="ja">ない</b><small>pola ①</small></span>
+      <span class="chip pola"><b lang="ja">から</b><small>pola</small></span>
+      <span class="chip partikel"><b lang="ja">な</b><small>partikel</small></span>
     </div>
-    <figcaption class="ket">🔍 <strong>Bedah</strong>: kalimat contoh dipotong per kata, partikel, dan pola grammar (di sini あまり〜ない), lalu bisa dibuka di kamus.</figcaption>
+    <figcaption class="ket">🔍 <strong>Bedah</strong>: kalimat contoh dipotong per kata, partikel, dan pola grammar (di sini <span lang="ja">あまり〜ない</span>), lalu bisa dibuka di kamus.</figcaption>
   </figure>
 </div>
 
@@ -232,7 +241,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <article class="card sorot">
       <span class="ikon">📖</span><span class="tag gratis">Gratis</span>
       <h3>Arti kosakata Pengenalan &amp; N5</h3>
-      <p>Semua kosakata unit Pengenalan dan N5 di <code>/silabus</code> kini tampil lengkap dengan artinya, untuk semua warga.</p>
+      <p>Semua kosakata unit Pengenalan dan N5 di 📘 Silabus kini tampil lengkap dengan artinya, untuk semua warga.</p>
     </article>
     <article class="card">
       <span class="ikon">🎯</span><span class="tag member">Member</span>
@@ -242,7 +251,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <article class="card">
       <span class="ikon">⚔️</span><span class="tag gratis">Gratis</span>
       <h3>Duel Kanji Rabu</h3>
-      <p>Tiap Rabu 20.00 WIB: 15 kanji N5–N4, ketik bacaannya, yang tercepat dapat poin. Juaranya diumumkan.</p>
+      <p>Tiap Rabu 20.00 WIB: tangga kanji dari Kana sampai N1, ketik bacaannya. Yang tercepat dapat poin, juaranya diumumkan.</p>
     </article>
     <article class="card">
       <span class="ikon">🏁</span><span class="tag gratis">Gratis</span>
@@ -257,7 +266,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <article class="card">
       <span class="ikon">🎬</span><span class="tag member">Member</span>
       <h3>Klip adegan anime asli</h3>
-      <p>Dengar kalimat contoh langsung dari adegannya: suara tokoh, nada, dan ekspresinya. Mulai dari Shirokuma Cafe, judul lain terus ditambah.</p>
+      <p>Dengar kalimat contoh langsung dari adegannya: suara tokoh, nada, dan ekspresinya. Daftar anime yang sudah berklip ada di 🎬 Anime berklip, terus ditambah.</p>
     </article>
   </div>
 </section>
@@ -283,8 +292,8 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <p>Naik gelar lewat ujian, dari <strong>Commoner</strong> sampai <strong>Emperor</strong>. Ada 16 gelar, semua ujiannya gratis.</p>
       <ul class="titik">
         <li>Silabus berurutan dari Pengenalan (kana) sampai N1</li>
-        <li>Kuis dan latihan tiap hari, plus Duel Kanji Rabu dan Tryout JLPT Sabtu pukul 20.00 WIB (mulai 5 Desember 2026)</li>
-        <li>Mogi Shiken: ujian percobaan JLPT serentak menjelang JLPT, lengkap dengan 聴解 dan pembahasan (berikutnya menjelang JLPT Juli 2027)</li>
+        <li>Kuis dan latihan tiap hari, plus Duel Kanji Rabu dan Tryout JLPT Sabtu, pukul 20.00 WIB</li>
+        <li>Mogi Shiken: ujian percobaan JLPT serentak menjelang JLPT, lengkap dengan <span lang="ja">聴解</span> dan pembahasan (berikutnya menjelang JLPT Juli 2027)</li>
         <li>Catat tontonan dan bacaanmu dengan <code>/log</code></li>
       </ul>
     </article>
@@ -308,7 +317,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <div class="langkah">
     <div class="card"><h3>Instal Discord</h3><p class="muted">Gratis, di HP atau laptop.</p></div>
     <div class="card"><h3>Gabung server Kotabi</h3><p class="muted">Lewat tombol <a href="https://discord.gg/cxHhQbK275">Gabung gratis di Discord</a>.</p></div>
-    <div class="card"><h3>Ketik <code>/silabus</code></h3><p class="muted">Bot langsung membuka daftar unit Pengenalan (hiragana &amp; katakana). Sudah hafal kana? Pilih N5 di menu Pindah level.</p></div>
+    <div class="card"><h3>Tekan <span class="tombol">🧭 Mulai di sini</span></h3><p class="muted">Pilih levelmu, bot menunjukkan langkah pertama.</p></div>
   </div>
 
   <h3 style="margin-top:44px;margin-bottom:16px;font-size:1.4rem">Gratis sampai N5</h3>
@@ -319,7 +328,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
         <li>Silabus Pengenalan dan N5 lengkap, termasuk arti kosakata, plus 2 unit pertama tiap level N4–N1</li>
         <li>Semua ujian gelar, Commoner sampai Emperor</li>
         <li>Latihan <code>/kuis</code> semua level (termasuk 🏁 Taklukkan deck: kuasai satu deck sampai habis, progres tersimpan, dan Daftar salahku: soal yang salah tersimpan sampai kamu benar di 2 hari berbeda), Duel Kanji Rabu, Tryout JLPT Sabtu, dan Mogi Shiken (ujian percobaan JLPT serentak, termasuk pembahasan)</li>
-        <li>Deck khusus <code>/kuis</code> (Kanken 4級 ke atas, Kata sulit, Nama Jepang): contoh seperempat deck, maks. 50 kartu</li>
+        <li>Deck khusus <code>/kuis</code> (Kanken <span lang="ja">4級</span> ke atas, Kata sulit, Nama Jepang): contoh seperempat deck, maks. 50 kartu</li>
         <li>Kamus: daftar kata, plus 10 layar detail per hari</li>
         <li>Catatan belajar <code>/log</code>, statistik, target, dan peringkat</li>
       </ul>
@@ -337,7 +346,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
         <li>Member Area: lounge, deck-requests, immersion-race</li>
         <li>Ekspor riwayat <code>/log</code> dan role warna sendiri (role warna khusus member berbayar, bukan trial)</li>
       </ul>
-      <p class="muted" style="font-size:.95rem">Paket dan harga terbaru: ketik <code>/info member-reguler</code> atau <code>/subscribe</code> di server. Mau coba dulu? <code>/trial</code> membuka fitur member 5 hari gratis (klip anime 5 per hari), sekali per 180 hari. Syaratnya akun Discord minimal 3 hari dan sudah mulai belajar, misalnya lulus 1 unit <code>/silabus</code>.</p>
+      <p class="muted" style="font-size:.95rem">Harga terbaru: tombol <strong>Lihat paket</strong> di #membership. Mau coba dulu? Ada <strong>Coba gratis 5 hari</strong>: fitur member terbuka 5 hari gratis (klip anime 5 per hari), sekali per 180 hari. Syaratnya akun Discord minimal 3 hari dan sudah mulai belajar, misalnya lulus 1 unit di 📘 Silabus.</p>
     </div>
   </div>
 </section>
@@ -396,6 +405,8 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   </div>
 </section>
 
+<details class="lipat">
+  <summary>Ketentuan Membership</summary>
 <section id="ketentuan">
   <div class="section-head">
     <span class="label" style="justify-self:start">Ketentuan</span>
@@ -456,7 +467,10 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 <!-- KETENTUAN:SELESAI -->
   </div>
 </section>
+</details>
 
+<details class="lipat">
+  <summary>Privasi: data apa yang disimpan Kotabi</summary>
 <section id="privasi">
   <div class="section-head">
     <span class="label" style="justify-self:start">Privasi</span>
@@ -526,11 +540,12 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 <p class="kecil">Kebijakan ini bisa diperbarui dan akan diumumkan di server.</p>
   </div>
 </section>
+</details>
 
 <section>
   <div class="band">
     <h2>Siap mulai?</h2>
-    <p>Gabung server Kotabi, ketik <code>/silabus</code>, dan mulai dari nol. Gratis sampai N5.</p>
+    <p>Gabung server Kotabi, tekan <strong>🧭 Mulai di sini</strong>, dan mulai dari nol. Gratis sampai N5.</p>
     <a class="btn btn-main" href="https://discord.gg/cxHhQbK275">Gabung gratis di Discord</a>
   </div>
 </section>
@@ -564,6 +579,24 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     a.href = "https://discord.gg/" + kode;
   });
 })();
+</script>
+<script>
+/* Ketentuan dan Privasi terlipat: alamat #ketentuan / #privasi (juga dari Developer Portal) membuka lipatannya,
+   dan semua lipatan terbuka saat dicetak. */
+function bukaDariAlamat() {
+  var s = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  var d = s && s.closest('details');
+  if (d) { d.open = true; d.scrollIntoView(); }
+}
+addEventListener('hashchange', bukaDariAlamat);
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (a && a.hash === location.hash) setTimeout(bukaDariAlamat);
+});
+bukaDariAlamat();
+addEventListener('beforeprint', function () {
+  document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+});
 </script>
 </body>
 </html>
