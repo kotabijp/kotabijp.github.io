@@ -147,7 +147,7 @@ details { background: var(--card); border: 2px solid var(--line); border-radius:
 summary { cursor: pointer; font-weight: 800; padding-block: 14px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
-details[open] summary::after { content: "−"; }
+details[open] > summary::after { content: "−"; }
 details > div { padding-bottom: 16px; display: grid; gap: 8px; }
 
 /* Ketentuan & Privasi terlipat: isi section tidak diubah, hanya dibungkus */
@@ -157,6 +157,31 @@ details > div { padding-bottom: 16px; display: grid; gap: 8px; }
 .lipat .ketentuan { border: 0; padding: 0; border-top: 2px dashed var(--line); padding-top: 20px; border-radius: 0; }
 .tombol { background: var(--yel); color: #222122; border-radius: 8px; padding: 0 .35em; white-space: nowrap; }
 @media print { .lipat { border: 0; padding: 0; } .lipat > summary::after { content: none; } }
+
+/* Privasi berlapis (#429): Singkatnya selalu terlihat, rincian dilipat per topik, tiap butir nama · untuk · disimpan · melihat */
+.singkat { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 22px 22px 24px;
+  box-shadow: 8px 8px 0 var(--yel); display: grid; gap: 14px; max-width: 52rem; }
+.singkat ul.titik { gap: 12px; }
+.rincian-judul { margin: 40px 0 6px; font-size: 1.15rem; }
+.rincian-cara { font-size: .9rem; margin-bottom: 14px; max-width: 52rem; }
+.topik { display: grid; gap: 10px; max-width: 52rem; }
+.topik > details > summary { font-size: 1.02rem; align-items: flex-start; }
+.topik summary small { display: block; font-weight: 600; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.topik h4 { margin: 18px 0 0; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.topik .pengantar { font-size: .9rem; margin-top: 4px; }
+ul.data { list-style: none; margin: 0 0 12px; padding: 0; }
+ul.data > li { padding: 12px 0; border-top: 1px dashed var(--line); line-height: 1.5; }
+ul.data > li:first-child { border-top: 0; }
+ul.data dl { display: grid; grid-template-columns: 5.4em 1fr; gap: 3px 8px; margin: 8px 0 0; font-size: .88rem; color: var(--muted); }
+ul.data dt { font-weight: 800; color: var(--ink); }
+ul.data dd { margin: 0; }
+ul.data .kecil-titik { margin-top: 8px; gap: 4px; font-size: .92rem; }
+#privasi .kecil { display: block; color: var(--muted); font-size: .85rem; margin-top: 18px; }
+@media (max-width: 560px) {
+  .lipat { padding: 4px 14px; }
+  .singkat { padding: 18px 16px 20px; box-shadow: 5px 5px 0 var(--yel); }
+  .topik > details { padding: 2px 14px; border-radius: 14px; }
+}
 
 /* ketentuan */
 .ketentuan { columns: 2 320px; column-gap: 40px; background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 28px; }
@@ -475,70 +500,273 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <div class="section-head">
     <span class="label" style="justify-self:start">Privasi</span>
     <h2>Data apa yang disimpan Kotabi</h2>
-    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 5 Desember 2026</p>
+    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 10 Desember 2026</p>
   </div>
-  <div class="ketentuan">
-<h3>Yang disimpan</h3>
-<ul>
-<li>ID dan nama Discord-mu, supaya progres dan membership tercatat atas namamu.</li>
-<li>Progres belajar: unit silabus, hasil ujian gelar (lulus atau tidak, berapa jawaban benar dan salah, dan kenapa ujian berakhir: batas salah, dihentikan, atau soal habis; nilainya untuk statistik ujian), catatan <code>/log</code> (termasuk apakah dicatat lewat DM, karena catatan lewat DM sejak 20 November 2026 tidak masuk leaderboard) beserta targetmu, pesan yang kamu simpan dengan 🔖, kartu Hafalanku beserta jadwal ulang (termasuk kartu dari 🏁 Taklukkan deck yang masih menunggu giliran), berapa kartu baru mulai kamu ulang tiap hari (untuk jatah 20 kartu baru sehari dari antrean itu), riwayat ulangannya (kapan tiap kartu kamu ulang dan tombol yang kamu pilih, untuk mengatur jadwal; ikut terhapus saat kartunya kamu keluarkan), dan pengingatnya (kalau kamu nyalakan), jam dan hari pengingat belajar 🔔 (kalau kamu nyalakan) beserta waktu DM pengingat terakhir dan berapa kali berturut-turut belum kamu tanggapi (setelah 7 kali, pengingat mati sendiri), pilihan font kuis, kartu deck yang sudah kamu kuasai di 🏁 Taklukkan deck (bukan jawabanmu per soal) dan kapan kartunya kamu simpan ke Hafalanku, supaya tidak ditawarkan lagi, soal kuis di Daftar salahku-mu (soal yang kamu jawab salah, lewati, atau habis waktunya, termasuk soal Simulasi JLPT dan Mogi Shiken yang salah atau kosong; di kuis bareng hanya soal yang kamu jawab: soalnya, berapa kali salah, dan hari kamu menjawabnya benar, sampai kamu menjawabnya benar di 2 hari berbeda; soal yang 13 bulan tidak muncul di kuismu terhapus sendiri, daftarnya bisa kamu kosongkan sendiri, dan tidak diumumkan), huruf kana, kata, dan pola tata bahasa yang kamu jawab benar di kuis, untuk Peta level di Kartu Belajar (per keterampilan: hari pertama kamu menjawabnya benar, dan hari kamu menjawabnya benar lagi di hari lain, yang membuatnya terhitung hafal; jawaban salah menghapusnya sampai kamu benar lagi; yang belum hafal dan 13 bulan tidak kamu jawab benar lagi terhapus sendiri; isian pertamanya diambil dari 🏁 Taklukkan deck dan Daftar salahku-mu; Peta level tampil di Kartu Belajar-mu, jadi ikut terlihat kalau kartunya kamu bagikan), hari tiap keterampilan per level pertama kali siap ujian (untuk mengabarimu sekali saja dan menyetel batas siap ujian dari hitungan gabungan), catatan kuis harian (jumlah soal yang kamu jawab, yang benar, dan poinnya per level per hari, beserta lama kamu menjawab benar dan rekor benar berturut-turut untuk Kartu Belajar, disimpan 13 bulan, sesudah itu yang tersisa hanya jumlah poin dan jawaban benarmu tanpa tanggal, untuk peringkat sepanjang masa; poin minggu ini tampil di #leaderboard, dan juara mingguan &amp; bulanan diumumkan di #honor-board, dengan nama dan poinnya), keikutsertaanmu di Kata hari ini (apakah kata yang kamu dengar benar, berapa kali kamu mencoba, dan hasil langkah artinya: diterima, kamu nilai sama/beda, atau dilewati, disimpan 13 bulan, sesudah itu yang tersisa hanya jumlah hari kamu ikut dan berapa yang benar, tanpa tanggal, untuk peringkat sepanjang masa; teks yang kamu ketik tidak disimpan; ikut tidaknya kamu membuat kalimat tantangan, tanpa isi kalimatnya) dan Pola hari ini (pilihan jawabanmu, apakah benar, dan tanggal kamu menjawab, disimpan 13 bulan), hasil Tryout Sabtu (skor dan lama mengerjakan, disimpan 90 hari; 10 besar tiap level diumumkan di #quiz-exam dengan nama dan skornya), dan poin musim Duel Kanji Rabu &amp; Tryout Sabtu (poin tiap acara yang kamu ikuti, disimpan 12 bulan; juara tiap acara dan papan musim diumumkan di channel acaranya (#quiz-arena untuk Duel, #quiz-exam untuk Tryout), dan 3 besar musim tiap bulan di #honor-board, dengan nama dan poinnya), riwayat Simulasi JLPT (skor dan jumlah benar per jenis soal, beserta soal yang sudah kamu kerjakan supaya simulasi berikutnya memakai soal lain; disimpan 12 bulan, tidak diumumkan), dan hasil Mogi Shiken (skor total dan per bagian, perkiraan lulus, dan jumlah benar per jenis soal, untuk dibandingkan dengan Mogi berikutnya; disimpan 12 bulan; 10 besar tiap level diumumkan di #honor-board dengan nama dan skornya).</li>
-<li>Klip anime di <code>/reibun</code> (member): kalimat yang klipnya kamu putar dan waktunya, untuk menghitung jatah klip harian dan batas per menit, disimpan 3 hari; juga pilihan sakelar 🎬 Klip-mu (nyala/mati), setelan 🎧 Dengar dulu (nyala/mati), berapa kali catatan cara mematikan klip sudah tampil, dan apakah kamu pernah memutar klip (ya/tidak, untuk tanda ✅ di daftar ✨ Fitur member-mu).</li>
-<li>Kuis yang sedang berjalan (soal, skor, dan pesertanya, termasuk siapa yang minta ikut atau diajak ikut, dan siapa yang menjawab benar atau tidak di tiap soal untuk Daftar salahku), supaya bisa dilanjutkan kalau bot dimulai ulang. Dihapus saat kuisnya selesai; kuis yang terhenti dan tidak dilanjutkan dibuang saat bot dimulai ulang setelah lewat 24 jam.</li>
-<li>Simulasi JLPT dan Mogi Shiken yang sedang atau baru kamu kerjakan, juga ulangan soal JLPT dari Daftar salahku: soal dan jawabanmu per soal, supaya bisa dilanjutkan dan pembahasannya bisa dibuka lagi. Dihapus 30 hari setelah dimulai.</li>
-<li>Pendaftaran Mogi Shiken: level, nomor peserta, dan ruang ujianmu, untuk membuat ruang ujian dan mengirim satu DM pengingat sehari sebelumnya. Dihapus setelah hasilnya diumumkan. Namamu juga tampil di daftar <b>Sudah daftar</b> pada pengumuman pendaftaran (tanpa level dan nomor pesertamu); <b>Batal daftar</b> menghapusnya dari daftar itu, dan daftar itu tetap di pengumuman setelah hasilnya keluar.</li>
-<li><b>Riwayat pencarian kamus:</b> kata yang kamu cari dan buka di kamus Kotabi, untuk saran pencarianmu (kata yang terakhir kamu buka muncul saat kolom pencarian masih kosong), untuk menampilkan kata yang paling sering kamu buka di menu Kamus, tanda ✅ Kamus di daftar ✨ Fitur member-mu, dan jumlah kata yang kamu buka sebulan terakhir di DM pengingat 3 hari sebelum masa membermu habis (ketiganya hanya untukmu), dan untuk memilih materi belajar serta konten Kotabi. Disimpan 12 bulan, lalu hanya tersisa sebagai hitungan gabungan tanpa nama. Tidak dijual atau dibagikan, dan ikut terhapus kalau kamu minta hapus data.</li>
-<li>Catatan jatah kamus: berapa layar detail dan halaman daftar kamus yang kamu buka tiap jam (jumlahnya saja). Disimpan 7 hari, untuk jatah harian gratis dan mencegah isi kamus disalin besar-besaran. Kalau polanya tidak wajar (ratusan dalam sehari), staff diberi tahu.</li>
-<li>Laporan kesalahan yang kamu kirim lewat tombol ⚠️ (kamus, contoh kalimat, soal kuis): entri yang dilaporkan, isi laporan, dan usulanmu, supaya staff bisa memperbaikinya dan mengabarimu hasilnya.</li>
-<li>Saran yang kamu kirim lewat tombol <b>Kirim ke staf</b>: isi, topik, ID Discord-mu, pilihanmu soal nama dan kabar, status saranmu, dan catatan staf, supaya staf bisa menindaklanjuti dan bot bisa mengabarimu. Saranmu masuk ke thread di channel staf. Kalau kamu memilih tanpa nama, staf tidak melihat nama atau ID-mu; ID-mu tetap disimpan untuk batas 3 saran per hari dan untuk mengirim kabar, dan hanya bisa dilihat pemilik dan admin Kotabi lewat database bila ada penyalahgunaan. Saran beserta thread-nya dihapus 12 bulan setelah saranmu ditutup (Selesai atau Tidak dikerjakan), atau 12 bulan setelah dikirim kalau belum ditutup.</li>
-<li>Role yang kamu pegang, supaya kembali kalau kamu keluar lalu masuk lagi, dan role warna buatanmu (member berbayar).</li>
-<li>Ruang latihan dan bilik ujian milikmu (thread di server), supaya dipakai lagi. Ruang ujian Mogi Shiken, ruang Tryout Sabtu, dan ruang Simulasi JLPT adalah thread pribadi di #quiz-exam yang hanya bisa dilihat kamu dan staff. Ruang latihan biasa ada di forum yang terbuka, jadi warga lain tetap bisa membuka dan menonton kuismu di sana. Ruang Simulasi dipakai lagi untuk simulasi berikutnya; catatan ruang Tryout dihapus setelah hasilnya diumumkan.</li>
-<li>Skor papan apresiasi: jumlah reaksi 🧎 di pesanmu.</li>
-<li>Tanggal kamu bergabung ke server, untuk menyambut warga baru, mengingatkan sekali kalau belum mencoba bot, menentukan siapa yang masuk bagian Bintang baru di #leaderboard (30 hari pertama), dan memberi role 【開拓者】 Pioneer (pertama kali bergabung sebelum 1 Januari 2027 dan pernah belajar).</li>
-<li>Kata Shiritori yang diterima di #quiz-shiritori: katanya, bacaannya, waktunya, dan pesan tempat kamu menulisnya, untuk aturan kata yang sudah dipakai, giliran, papan skor mingguan, dan <b>Buka di kamus</b>. Disimpan 14 hari; 50 kata terakhir di channel itu disimpan sampai tergeser kata baru. Kata yang ditolak tidak disimpan.</li>
-<li>Siapa yang sudah dikirimi DM ajakan <b>Show All Channels</b> (dikirim sekali, hanya ke warga yang dulu mengisi pertanyaan Channels &amp; Roles waktu masuk server, karena pertanyaan itu menyaring daftar channel-nya): ID Discord-mu, apakah DM-nya terkirim atau DM-mu tertutup, dan waktunya, supaya DM itu tidak terkirim dua kali. Dihapus 30 hari setelah ajakan dimulai, dan sesudah itu ajakannya tidak dikirim lagi. Apakah kamu dulu mengisi pertanyaan itu dibaca bot dari Discord, tidak disimpan.</li>
-<li>Level awal yang kamu pilih di <b>Mulai di sini</b> (dari nol, sudah hafal kana, N5–N4, atau N3 ke atas) dan kapan kamu memilihnya, supaya langkah pertama dan urutan belajarmu pas. Bisa kamu ganti kapan saja. Tidak diumumkan dan tidak tampil di profil Discord-mu.</li>
-<li>Catatan pemakaian bot: nama perintah yang kamu pakai (misalnya <code>/kotoba</code>) dan nama tombol, menu, atau formulir bot yang kamu tekan (misalnya Mulai di sini), beserta waktunya. Disimpan 90 hari. Kata yang kamu cari, yang kamu ketik di formulir, dan pilihanmu di menu tidak ada di catatan ini (kata yang kamu cari ada di riwayat pencarian kamus di atas). Tombol dan formulir Feedback (dulu Kritik &amp; saran) hanya tercatat sebagai klik, tanpa nama. Klik tombol 📖 langkah berikutnya (di Kartu Belajar dan Mulai di sini) juga dicatat terpisah: unit silabus yang kamu buka, harinya, dan apakah unit itu khusus member untukmu saat itu, disimpan 60 hari. Gunanya hitungan gabungan di laporan mingguan pemilik: berapa klik, berapa warga, dan berapa di antaranya yang sesudah itu mencoba trial atau membeli membership. Laporan itu hanya berisi angka, tanpa nama.</li>
-<li>Kelas intensif yang kamu minati lewat tombol 🔔 Kabari kelas intensif. Dihapus setelah kamu dikabari bahwa kelasnya dibuka (satu DM), atau saat kamu membatalkannya.</li>
-<li>Status dan riwayat membership, termasuk klaim <code>/trial</code>.</li>
-<li>Data pembelian: paket, nominal, bank/e-wallet pengirim, dan tautan gambar bukti bayar yang kamu kirim, beserta "sidik jari" gambarnya untuk mendeteksi bukti yang dipakai ulang.</li>
-</ul>
-<h3>Yang tidak disimpan</h3>
-<ul>
-<li>Password, nomor kartu, atau data login apa pun.</li>
-<li>Isi obrolan biasa. Bot membaca pesan hanya untuk mengenali yang dibutuhkan fiturnya, tanpa menyimpan isinya: jawaban dan perintah kuis yang kamu ketik, jawaban yang kamu ketik di formulir Kata hari ini, kalimat tantangan Kata hari ini di thread 💬 Bahas, pesan pertamamu di #general (untuk menyapa warga baru), kata yang kamu tulis di #quiz-shiritori (yang diterima dicatat seperti di atas), pesan yang kamu pilih lewat <b>Buka di kamus</b> (hanya kata Jepangnya yang dicari), dan hasil kuis dari bot kuis lain di server. Pesan yang kamu ketik di latihan Solo orang lain selama kuisnya berjalan dihapus bot tanpa disimpan, karena latihan Solo hanya untuk ditonton.<small>Pengecualian: pesan yang disimpan dengan 🔖, olehmu atau warga lain, tersimpan di simpanan orang yang menyimpannya.</small></li>
-</ul>
-<h3>Untuk apa</h3>
-<ul>
-<li>Untuk menjalankan fitur belajar dan membership, dan memilih materi belajar serta konten Kotabi dari hitungan gabungan.</li>
-<li>Statistik server. Yang ditampilkan ke umum hanya angka gabungan tanpa nama, misalnya jumlah orang yang belajar minggu ini. Analisis soal Mogi Shiken (berapa persen peserta menjawab benar tiap soal dan pilihan mana yang dipilih) juga hanya angka gabungan, untuk memperbaiki mutu soal dan ditampilkan di pembahasan peserta Mogi, hanya bila peserta level itu minimal 5 orang supaya pilihan seseorang tidak bisa ditebak. Begitu juga angka Pola hari ini di #quiz-daily: jumlah yang menjawab, lalu persen benar dan pilihan salah yang paling sering dipilih hanya bila yang menjawab minimal 5 orang. Untuk tiap soal kuis, bot juga menghitung berapa kali soal itu dijawab dan berapa yang benar, tanpa nama, lalu menampilkan persennya di hasil soal setelah soal itu dijawab minimal 20 kali.</li>
-<li>Yang memang untuk dilihat warga lain tampil dengan namamu: catatan <code>/log</code> di #immersion-log, kelulusan ujian gelar (#honor-board dan #general), pendaftar Mogi Shiken (daftar <b>Sudah daftar</b>), hasil Tryout dan Mogi Shiken, papan #leaderboard dan juara di #honor-board (termasuk <b>Lihat lengkap</b>: per minggu, per bulan, dan sepanjang masa; poin kuis; poin <code>/log</code>, tanpa catatan yang kamu kirim lewat DM sejak 20 November 2026; poin Kata hari ini (ikut 1, kata yang didengar benar 2) dan jumlah hari kamu membuat kalimat; di 30 hari pertamamu, jumlah hari kamu aktif belajar: kuis, <code>/log</code>, Kata hari ini, unit silabus, dan ujian gelar; dan, di juara bulanan, poin musim Duel &amp; Tryout), juara dan semua peserta Duel, kuis yang sedang kamu kerjakan di papan #quiz-live (jenis kuis, nomor soal, kecepatan, dan benar beruntun; untuk ujian gelar, Tryout, Simulasi JLPT, dan Mogi Shiken hanya jenis dan nomor soalnya, tanpa skor), permintaan ikut dan ajakan ikut di ruang kuis, baris <b>sedang menonton</b> di ruang kuis kalau kamu mengetik di latihan Solo orang lain (sekali per kuis), Kata hari ini (#quiz-daily: daftar yang sudah menjawab beserta hari beruntunnya, tanpa benar/salahmu; kalimat yang kamu tulis sendiri di thread 💬 Bahas; dan 3 besar tiap Senin (poin dan jumlah hari membuat kalimat); jawabanmu sendiri tidak pernah ditampilkan, hanya angka gabungan mulai 5 penjawab), dan Pola hari ini (#quiz-daily: daftar yang sudah menjawab beserta hari beruntunnya, tanpa benar/salahmu), papan skor Shiritori minggu ini di #quiz-shiritori (nama dan jumlah kata), serta papan apresiasi, peringkat <code>/log</code>, daftar pemegang gelar, dan role 【開拓者】 Pioneer di profilmu (tanda bahwa kamu bergabung sebelum 1 Januari 2027 dan pernah belajar). Kartu belajarmu (nama, foto profil, gelar, dan angka belajar) hanya tampil di channel kalau kamu sendiri menekan <b>Bagikan ke channel</b>; begitu juga kartu peserta Mogi Shiken.</li>
-<li>Pemilik dan admin Kotabi bisa melihat ringkasan pemakaian per warga (perintah dan tombol yang dipakai dan kapan), misalnya untuk membantu warga baru yang belum mencoba bot. Kata yang dicari di kamus hanya mereka lihat sebagai jumlah orang per kata, tanpa nama; kata yang dicari kurang dari 3 orang tidak ditampilkan.</li>
-<li>Tidak dijual dan tidak dipakai untuk iklan.</li>
-<li>Bukti bayar hanya dilihat staff yang memverifikasi pembayaran.</li>
-</ul>
-<h3>Layanan lain yang terlibat</h3>
-<ul>
-<li>Discord, tempat Kotabi berjalan.</li>
-<li>Bot kuis lain yang juga ada di server, untuk sebagian latihan. Laporan hasil kuis lewat bot itu tersimpan di situs penyedianya.</li>
-<li>Pencarian judul saat <code>/log</code> (AniList, VNDB, TMDB). Yang dikirim hanya kata yang kamu ketik.</li>
-<li>Pertanyaan di #announcements memakai poll Discord: pilihanmu bisa dilihat warga lain, dan bot Kotabi tidak menyimpannya.</li>
-</ul>
-<h3>Keamanan</h3>
-<ul>
-<li>Database ada di server pribadi Kotabi dan dicadangkan berkala, termasuk sebelum setiap pembaruan bot.<small>Cadangan hanya dipegang pemilik Kotabi dan disimpan paling lama 12 bulan, lalu dihapus.</small></li>
-</ul>
-<h3>Menghapus data</h3>
-<ul>
-<li>Minta ke staff di server. Data progres (termasuk Daftar salahku dan Peta level), simpanan (termasuk Hafalanku, riwayat pencarian kamus, dan minat kelas intensif), dan catatan pemakaianmu dihapus.</li>
-<li>Data pembelian dan membership, termasuk klaim <code>/trial</code>, tetap disimpan sebagai bukti transaksi dan supaya trial tidak bisa diambil ulang.</li>
-<li>Sebagai pengaman, catatan jatah kamus 7 hari terakhir, catatan jatah klip anime 3 hari terakhir, dan masa tunggu ujian gelar yang masih berjalan juga tetap disimpan. Catatan jatah kamus terhapus sendiri setelah 7 hari, catatan jatah klip setelah 3 hari.</li>
-<li>Laporan kesalahan yang pernah kamu kirim, hitungan dan nilai ujian gelar untuk statistik, hitungan gabungan pencarian kamus, hitungan benar per soal kuis, dan kata Shiritori yang pernah diterima (supaya rantainya tetap benar; poinnya hilang dari papan) tetap ada, tanpa namamu.</li>
-<li>Saran yang pernah kamu kirim lewat Kirim ke staf tetap ada untuk staf, tapi ID-mu dilepas dari saran itu, jadi bot tidak lagi bisa mengabarimu. Kalau saran itu kamu kirim dengan nama, namamu dihapus dari saran di thread staf.</li>
-<li>Yang tidak ikut terhapus: role di Discord dan role warnamu (dicabut terpisah kalau perlu), serta pesanmu yang disimpan warga lain dengan 🔖 (itu simpanan mereka).</li>
-<li>Cadangan database yang dibuat sebelum penghapusan masih memuat datamu sampai cadangan itu dihapus (paling lama 12 bulan), dan hanya dipegang pemilik Kotabi.</li>
-</ul>
-<p class="kecil">Kebijakan ini bisa diperbarui dan akan diumumkan di server.</p>
+  <div class="singkat" id="privasi-singkat">
+    <h3>Singkatnya</h3>
+    <ul class="titik">
+      <li><b>Yang disimpan:</b> ID dan nama Discord-mu (termasuk nama romaji dari Gerbang Kotabi), progres belajar, riwayat pencarian kamus (12 bulan), catatan tombol dan perintah bot yang kamu pakai (90 hari), dan data membership termasuk tautan gambar bukti bayar.</li>
+      <li><b>Yang tampil ke warga lain dengan namamu:</b> catatan <code>/log</code>, kelulusan gelar, hasil acara, leaderboard, sambutan dan kenalanmu saat lolos Gerbang Kotabi, dan kuis yang sedang kamu kerjakan di #quiz-live dan ruang latihan terbuka.</li>
+      <li><b>Pemilik dan admin</b> bisa melihat ringkasan pemakaianmu (tombol dan perintah yang dipakai, dan kapan), misalnya untuk membantu warga baru.</li>
+      <li><b>Yang tidak disimpan:</b> password, nomor kartu, dan isi obrolan biasa. Pengecualian: pesan yang disimpan dengan 🔖 dan kata Shiritori yang diterima.</li>
+      <li><b>Tidak dijual</b> dan tidak dipakai untuk iklan.</li>
+      <li><b>Hapus data:</b> minta ke staff. Data pembelian tetap disimpan sebagai bukti transaksi, dan cadangan database lama masih memuat datamu paling lama 12 bulan.</li>
+    </ul>
   </div>
+
+  <h3 class="rincian-judul">Rinciannya per topik</h3>
+  <p class="muted rincian-cara">Tiap butir: <b>nama data</b>, lalu <i>untuk</i> apa, berapa lama <i>disimpan</i>, dan siapa yang bisa <i>melihat</i>. Kalau tidak ada keterangan berapa lama, data itu tidak punya batas waktu; cara menghapusnya ada di topik terakhir.</p>
+
+  <div class="topik">
+
+<details>
+  <summary><span>Gerbang Kotabi &amp; awal di server<small>tur warga baru, nama romaji, level dan tujuan, tanggal bergabung</small></span></summary>
+  <ul class="data">
+    <li><b>Langkah Gerbang Kotabi</b> (tur wajib warga baru sebelum semua channel terbuka): kapan kamu masuk gerbang, menyetujui aturan, melihat Peta Kotabi, mengerjakan kuis unit N5 di gerbang, dan lolos, beserta caranya (lewat tur, sebagai warga lama, diloloskan staff, atau otomatis saat gerbang dimatikan), dan kapan DM pengingatnya dikirim. Centang misi di gerbang dibaca dari data di topik lain, tanpa catatan baru.
+      <dl><dt>Disimpan</dt><dd>kalau kamu keluar sebelum lolos, langkahmu tetap dicatat supaya kamu bisa melanjutkan kalau masuk lagi</dd></dl></li>
+    <li><b>Nama romaji</b> yang kamu pilih, dan kapan kamu memilihnya.
+      <dl><dt>Untuk</dt><dd>dipasang lagi kalau kamu keluar lalu masuk, dan batas ganti nama sekali per 30 hari</dd></dl></li>
+    <li><b>Thread gerbangmu</b>: thread pribadi selama tur.
+      <dl><dt>Disimpan</dt><dd>dihapus 7 hari sesudah kamu lolos, atau paling lambat 1 jam sesudah kamu keluar dari server sebelum lolos</dd>
+      <dt>Melihat</dt><dd>hanya kamu, bot, dan staff</dd></dl></li>
+    <li><b>Teks kenalanmu</b>, yang kamu tulis di gerbang.
+      <dl><dt>Disimpan</dt><dd>sampai disalin ke #general saat kamu lolos, lalu dihapus dari catatan bot; kalau kamu keluar sebelum lolos, dihapus paling lambat 1 jam kemudian</dd>
+      <dt>Melihat</dt><dd>semua warga, di #general bersama sambutanmu. ID pesan sambutannya disimpan supaya pesan itu ikut terhapus lewat Hapus data</dd></dl></li>
+    <li><b>Usulan nama untuk warga lama</b>: usulan nama dari bot, apakah DM usulannya terkirim, dan pilihanmu (memakai usulan, menulis sendiri, atau dipasang bot sesudah tenggat).
+      <dl><dt>Disimpan</dt><dd>usulannya dihapus sesudah tenggat ganti nama lewat</dd></dl></li>
+    <li><b>Level awal</b> yang kamu pilih di <b>Mulai di sini</b> (dari nol, sudah hafal kana, N5–N4, atau N3 ke atas) dan kapan kamu memilihnya. Bisa kamu ganti kapan saja.
+      <dl><dt>Untuk</dt><dd>langkah pertama dan urutan belajarmu pas</dd>
+      <dt>Melihat</dt><dd>tidak diumumkan dan tidak tampil di profil Discord-mu</dd></dl></li>
+    <li><b>Tujuan belajar</b> yang kamu pilih sesudah level (JLPT, kerja ke Jepang, anime, manga &amp; novel, sekolah atau kuliah, hobi), atau bahwa kamu melewatinya.
+      <dl><dt>Untuk</dt><dd>satu baris saran untukmu, dan hitungan gabungan tanpa nama untuk pemilik dan admin</dd></dl></li>
+    <li><b>Misi pertama</b>: kapan kelima misi di <b>Mulai di sini</b> pertama kali selesai, dan kapan kamu menekan "Nanti, hari ini belum" di misi immersion. Centang misinya dibaca dari data di topik lain.
+      <dl><dt>Melihat</dt><dd>saat selesai, ucapan 👏 dengan namamu di #general (sekali, tanpa ping)</dd></dl></li>
+    <li><b>Tanggal kamu bergabung</b> ke server.
+      <dl><dt>Untuk</dt><dd>menyambut warga baru, mengingatkan sekali kalau belum mencoba bot, bagian Bintang baru di #leaderboard (30 hari pertama), dan role 【開拓者】 Pioneer (pertama kali bergabung sebelum 1 Januari 2027 dan pernah belajar)</dd></dl></li>
+    <li><b>Role yang kamu pegang</b>.
+      <dl><dt>Untuk</dt><dd>dipasang kembali kalau kamu keluar lalu masuk lagi</dd></dl></li>
+    <li><b>DM satu pertanyaan</b> ("Apa yang bikin kamu belum mulai?", paling banyak sekali per orang): apakah DM-nya terkirim atau DM-mu tertutup, dan kapan.
+      <dl><dt>Untuk</dt><dd>supaya DM itu tidak terkirim dua kali. Jawabanmu dihitung tanpa nama, tidak dicatat atas namamu</dd></dl></li>
+    <li><b>DM ajakan Show All Channels</b> (dikirim sekali, hanya ke warga yang dulu mengisi pertanyaan Channels &amp; Roles waktu masuk server, karena pertanyaan itu menyaring daftar channel-nya): ID Discord-mu, apakah DM-nya terkirim atau DM-mu tertutup, dan waktunya. Apakah kamu dulu mengisi pertanyaan itu dibaca dari Discord, tidak disimpan.
+      <dl><dt>Untuk</dt><dd>supaya DM itu tidak terkirim dua kali</dd>
+      <dt>Disimpan</dt><dd>30 hari setelah ajakan dimulai; sesudah itu ajakannya tidak dikirim lagi</dd></dl></li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Belajar &amp; kuis<small>progres, gelar, Hafalanku, kuis harian, acara, Simulasi &amp; Mogi</small></span></summary>
+  <h4>Progres</h4>
+  <ul class="data">
+    <li><b>Silabus dan ujian gelar</b>: unit silabus (yang lulus, dan unit 🆕 yang sudah kamu buka), dan hasil ujian gelar (lulus atau tidak, berapa jawaban benar dan salah, dan kenapa ujian berakhir: batas salah, dihentikan, atau soal habis).
+      <dl><dt>Untuk</dt><dd>progresmu; nilai ujian untuk statistik ujian</dd>
+      <dt>Melihat</dt><dd>kelulusan ujian gelar diumumkan di #honor-board dan #general</dd></dl></li>
+    <li><b>Tag gelar di nama</b>: kalau kamu menekan 🏷️ Lepas tag, pilihan itu dan kapan (dihapus lagi kalau kamu menekan Pasang tag).
+      <dl><dt>Melihat</dt><dd>tanpa pilihan itu, gelarmu tampil di nama servermu</dd></dl></li>
+    <li><b>Pemindahan gelar lama</b> (sekali, saat gelar berbintang mulai): role gelar dan nama servermu sebelum dan sesudah dipindah, dan apakah DM-nya terkirim.
+      <dl><dt>Untuk</dt><dd>cadangan untuk mengembalikannya, dan bahan laporan pemilik</dd></dl></li>
+    <li><b>Catatan <code>/log</code></b> beserta targetmu, dan apakah dicatat lewat DM.
+      <dl><dt>Melihat</dt><dd>catatan di #immersion-log; catatan lewat DM sejak 20 November 2026 tidak masuk leaderboard</dd></dl></li>
+    <li><b>Hafalanku</b>: kartu beserta jadwal ulangnya (termasuk kartu dari 🏁 Taklukkan deck yang masih menunggu giliran), berapa kartu baru mulai kamu ulang tiap hari, riwayat ulangan (kapan tiap kartu kamu ulang dan tombol yang kamu pilih), dan pengingatnya kalau kamu nyalakan.
+      <dl><dt>Untuk</dt><dd>mengatur jadwal ulang, dan jatah 20 kartu baru sehari dari antrean Taklukkan deck</dd>
+      <dt>Disimpan</dt><dd>riwayat ulangan ikut terhapus saat kartunya kamu keluarkan</dd></dl></li>
+    <li><b>🏁 Taklukkan deck</b>: kartu deck yang sudah kamu kuasai (bukan jawabanmu per soal), dan kapan kartunya kamu simpan ke Hafalanku.
+      <dl><dt>Untuk</dt><dd>supaya kartu itu tidak ditawarkan lagi</dd></dl></li>
+    <li><b>Daftar salahku</b>: soal yang kamu jawab salah, lewati, atau habis waktunya (termasuk soal Simulasi JLPT dan Mogi Shiken yang salah atau kosong; di kuis bareng hanya soal yang kamu jawab), berapa kali salah, dan hari kamu menjawabnya benar.
+      <dl><dt>Disimpan</dt><dd>sampai kamu menjawabnya benar di 2 hari berbeda; soal yang 13 bulan tidak muncul di kuismu terhapus sendiri; daftarnya bisa kamu kosongkan sendiri</dd>
+      <dt>Melihat</dt><dd>tidak diumumkan</dd></dl></li>
+    <li><b>Peta level</b>: huruf kana, kata, dan pola tata bahasa yang kamu jawab benar di kuis, per keterampilan: hari pertama kamu menjawabnya benar, dan hari kamu menjawabnya benar lagi di hari lain (yang membuatnya terhitung hafal). Isian pertamanya diambil dari 🏁 Taklukkan deck dan Daftar salahku-mu.
+      <dl><dt>Disimpan</dt><dd>jawaban salah menghapusnya sampai kamu benar lagi; yang belum hafal dan 13 bulan tidak kamu jawab benar lagi terhapus sendiri</dd>
+      <dt>Melihat</dt><dd>tampil di Kartu Belajar-mu, jadi ikut terlihat kalau kartunya kamu bagikan</dd></dl></li>
+    <li><b>Siap ujian</b>: hari tiap keterampilan per level pertama kali siap ujian.
+      <dl><dt>Untuk</dt><dd>mengabarimu sekali saja, dan menyetel batas siap ujian dari hitungan gabungan</dd></dl></li>
+    <li><b>Pengingat belajar 🔔</b> (kalau kamu nyalakan): jam dan harinya, waktu DM pengingat terakhir, dan berapa kali berturut-turut belum kamu tanggapi.
+      <dl><dt>Untuk</dt><dd>setelah 7 kali tidak ditanggapi, pengingat mati sendiri</dd></dl></li>
+    <li><b>Pilihan font kuis</b>.</li>
+  </ul>
+  <h4>Kuis harian dan acara</h4>
+  <ul class="data">
+    <li><b>Catatan kuis harian</b>: jumlah soal yang kamu jawab, yang benar, dan poinnya per level per hari, beserta lama kamu menjawab benar dan rekor benar berturut-turut.
+      <dl><dt>Untuk</dt><dd>Kartu Belajar dan peringkat</dd>
+      <dt>Disimpan</dt><dd>13 bulan; sesudah itu tinggal jumlah poin dan jawaban benarmu tanpa tanggal, untuk peringkat sepanjang masa</dd>
+      <dt>Melihat</dt><dd>poin minggu ini di #leaderboard; juara mingguan &amp; bulanan di #honor-board, dengan nama dan poinnya</dd></dl></li>
+    <li><b>Kata hari ini</b>: apakah kata yang kamu dengar benar, berapa kali kamu mencoba, hasil langkah artinya (diterima, kamu nilai sama/beda, atau dilewati), dan ikut tidaknya kamu membuat kalimat tantangan, tanpa isi kalimatnya. Teks yang kamu ketik tidak disimpan.
+      <dl><dt>Disimpan</dt><dd>13 bulan; sesudah itu tinggal jumlah hari kamu ikut dan berapa yang benar, tanpa tanggal, untuk peringkat sepanjang masa</dd></dl></li>
+    <li><b>Pola hari ini</b>: pilihan jawabanmu, apakah benar, dan tanggal kamu menjawab.
+      <dl><dt>Disimpan</dt><dd>13 bulan</dd></dl></li>
+    <li><b>Kata Shiritori yang diterima</b> di #quiz-shiritori: katanya, bacaannya, waktunya, dan pesan tempat kamu menulisnya. Kata yang ditolak tidak disimpan.
+      <dl><dt>Untuk</dt><dd>aturan kata yang sudah dipakai, giliran, papan skor mingguan, dan <b>Buka di kamus</b></dd>
+      <dt>Disimpan</dt><dd>14 hari; 50 kata terakhir di channel itu disimpan sampai tergeser kata baru</dd></dl></li>
+    <li><b>Hasil Tryout Sabtu</b>: skor dan lama mengerjakan.
+      <dl><dt>Disimpan</dt><dd>90 hari</dd>
+      <dt>Melihat</dt><dd>10 besar tiap level diumumkan di #quiz-exam dengan nama dan skornya</dd></dl></li>
+    <li><b>Poin musim Duel Kanji Rabu &amp; Tryout Sabtu</b>: poin tiap acara yang kamu ikuti.
+      <dl><dt>Disimpan</dt><dd>12 bulan</dd>
+      <dt>Melihat</dt><dd>juara tiap acara dan papan musim di channel acaranya (#quiz-arena untuk Duel, #quiz-exam untuk Tryout), dan 3 besar musim tiap bulan di #honor-board, dengan nama dan poinnya</dd></dl></li>
+  </ul>
+  <h4>Simulasi JLPT dan Mogi Shiken</h4>
+  <ul class="data">
+    <li><b>Riwayat Simulasi JLPT</b>: skor dan jumlah benar per jenis soal, beserta soal yang sudah kamu kerjakan.
+      <dl><dt>Untuk</dt><dd>supaya simulasi berikutnya memakai soal lain</dd>
+      <dt>Disimpan</dt><dd>12 bulan</dd>
+      <dt>Melihat</dt><dd>tidak diumumkan</dd></dl></li>
+    <li><b>Hasil Mogi Shiken</b>: skor total dan per bagian, perkiraan lulus, dan jumlah benar per jenis soal.
+      <dl><dt>Untuk</dt><dd>dibandingkan dengan Mogi berikutnya</dd>
+      <dt>Disimpan</dt><dd>12 bulan</dd>
+      <dt>Melihat</dt><dd>10 besar tiap level diumumkan di #honor-board dengan nama dan skornya</dd></dl></li>
+    <li><b>Jawaban per soal</b> Simulasi JLPT dan Mogi Shiken yang sedang atau baru kamu kerjakan, juga ulangan soal JLPT dari Daftar salahku.
+      <dl><dt>Untuk</dt><dd>supaya bisa dilanjutkan dan pembahasannya bisa dibuka lagi</dd>
+      <dt>Disimpan</dt><dd>30 hari setelah dimulai</dd></dl></li>
+    <li><b>Pendaftaran Mogi Shiken</b>: level, nomor peserta, dan ruang ujianmu.
+      <dl><dt>Untuk</dt><dd>membuat ruang ujian dan mengirim satu DM pengingat sehari sebelumnya</dd>
+      <dt>Disimpan</dt><dd>sampai hasilnya diumumkan</dd>
+      <dt>Melihat</dt><dd>namamu di daftar <b>Sudah daftar</b> pada pengumuman pendaftaran, tanpa level dan nomor pesertamu. <b>Batal daftar</b> menghapusnya dari daftar itu; daftar itu tetap di pengumuman setelah hasilnya keluar</dd></dl></li>
+  </ul>
+  <h4>Kuis yang sedang berjalan dan ruangnya</h4>
+  <ul class="data">
+    <li><b>Kuis yang sedang berjalan</b>: soal, skor, dan pesertanya, termasuk siapa yang minta ikut atau diajak ikut, dan siapa yang menjawab benar atau tidak di tiap soal (untuk Daftar salahku).
+      <dl><dt>Untuk</dt><dd>supaya bisa dilanjutkan kalau bot dimulai ulang</dd>
+      <dt>Disimpan</dt><dd>sampai kuisnya selesai; kuis yang terhenti dan tidak dilanjutkan dibuang saat bot dimulai ulang setelah lewat 24 jam</dd></dl></li>
+    <li><b>Ruang latihan dan bilik ujian milikmu</b> (thread di server).
+      <dl><dt>Untuk</dt><dd>supaya dipakai lagi; ruang Simulasi dipakai lagi untuk simulasi berikutnya</dd>
+      <dt>Disimpan</dt><dd>catatan ruang Tryout dihapus setelah hasilnya diumumkan</dd>
+      <dt>Melihat</dt><dd>ruang ujian Mogi Shiken, ruang Tryout Sabtu, dan ruang Simulasi JLPT: thread pribadi di #quiz-exam, hanya kamu dan staff. Ruang latihan biasa ada di forum terbuka, jadi warga lain bisa membuka dan menonton kuismu di sana</dd></dl></li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Kamus, klip &amp; simpanan<small>riwayat pencarian, jatah kamus, 🔖, klip anime</small></span></summary>
+  <ul class="data">
+    <li><b>Riwayat pencarian kamus</b>: kata yang kamu cari dan buka di kamus Kotabi.
+      <dl><dt>Untuk</dt><dd>saran pencarianmu (kata yang terakhir kamu buka muncul saat kolom pencarian masih kosong), kata yang paling sering kamu buka di menu Kamus, tanda ✅ Kamus di daftar ✨ Fitur member-mu, dan jumlah kata yang kamu buka sebulan terakhir di DM pengingat 3 hari sebelum masa membermu habis; juga untuk memilih materi belajar serta konten Kotabi</dd>
+      <dt>Disimpan</dt><dd>12 bulan, lalu hanya tersisa sebagai hitungan gabungan tanpa nama</dd>
+      <dt>Melihat</dt><dd>saran, kata tersering, tanda ✅, dan jumlah di DM hanya untukmu. Tidak dijual atau dibagikan</dd></dl></li>
+    <li><b>Catatan jatah kamus</b>: berapa layar detail dan halaman daftar kamus yang kamu buka tiap jam (jumlahnya saja).
+      <dl><dt>Untuk</dt><dd>jatah harian gratis, dan mencegah isi kamus disalin besar-besaran. Kalau polanya tidak wajar (ratusan dalam sehari), staff diberi tahu</dd>
+      <dt>Disimpan</dt><dd>7 hari</dd></dl></li>
+    <li><b>Pesan yang kamu simpan dengan 🔖</b>. Pesanmu yang disimpan warga lain dengan 🔖 tersimpan di simpanan mereka.</li>
+    <li><b>Klip anime</b> di <code>/reibun</code> (member): kalimat yang klipnya kamu putar dan waktunya.
+      <dl><dt>Untuk</dt><dd>jatah klip harian dan batas per menit</dd>
+      <dt>Disimpan</dt><dd>3 hari</dd></dl></li>
+    <li><b>Setelan klip</b>: sakelar 🎬 Klip-mu (nyala/mati), 🎧 Dengar dulu (nyala/mati), berapa kali catatan cara mematikan klip sudah tampil, dan apakah kamu pernah memutar klip (ya/tidak).
+      <dl><dt>Untuk</dt><dd>yang terakhir: tanda ✅ di daftar ✨ Fitur member-mu</dd></dl></li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Yang tampil ke warga lain<small>leaderboard, hasil acara, #quiz-live, Kartu Belajar yang kamu bagikan</small></span></summary>
+  <p class="muted pengantar">Yang memang untuk dilihat warga lain tampil dengan namamu:</p>
+  <ul class="data">
+    <li><b>Belajar</b>: catatan <code>/log</code> di #immersion-log, peringkat <code>/log</code>, kelulusan ujian gelar (#honor-board dan #general), daftar pemegang gelar, dan tag gelar di nama servermu (kecuali kamu lepas).</li>
+    <li><b>Leaderboard</b>: papan #leaderboard dan juara di #honor-board, termasuk <b>Lihat lengkap</b> (per minggu, per bulan, dan sepanjang masa): poin kuis; poin <code>/log</code>, tanpa catatan yang kamu kirim lewat DM sejak 20 November 2026; poin Kata hari ini (ikut 1, kata yang didengar benar 2) dan jumlah hari kamu membuat kalimat; dan, di juara bulanan, poin musim Duel &amp; Tryout.</li>
+    <li><b>Bintang baru</b>: di 30 hari pertamamu, jumlah hari kamu aktif belajar (kuis, <code>/log</code>, Kata hari ini, unit silabus, dan ujian gelar).</li>
+    <li><b>Acara</b>: pendaftar Mogi Shiken (daftar <b>Sudah daftar</b>), hasil Tryout dan Mogi Shiken, serta juara dan semua peserta Duel.</li>
+    <li><b>Kuis yang sedang kamu kerjakan</b> di papan #quiz-live: jenis kuis, nomor soal, kecepatan, dan benar beruntun. Untuk ujian gelar, Tryout, Simulasi JLPT, dan Mogi Shiken hanya jenis dan nomor soalnya, tanpa skor.</li>
+    <li><b>Ruang kuis</b>: permintaan ikut dan ajakan ikut, dan baris <b>sedang menonton</b> kalau kamu mengetik di latihan Solo orang lain (sekali per kuis).</li>
+    <li><b>Kata hari ini</b> (#quiz-daily): daftar yang sudah menjawab beserta hari beruntunnya, tanpa benar/salahmu; kalimat yang kamu tulis sendiri di thread 💬 Bahas; dan 3 besar tiap Senin (poin dan jumlah hari membuat kalimat). Jawabanmu sendiri tidak pernah ditampilkan, hanya angka gabungan mulai 5 penjawab.</li>
+    <li><b>Pola hari ini</b> (#quiz-daily): daftar yang sudah menjawab beserta hari beruntunnya, tanpa benar/salahmu.</li>
+    <li><b>Shiritori</b>: papan skor minggu ini di #quiz-shiritori (nama dan jumlah kata).</li>
+    <li><b>Warga baru</b>: sambutan di #general saat kamu lolos Gerbang Kotabi bersama kenalan yang kamu tulis, dan ucapan 👏 saat Misi pertama selesai.</li>
+    <li><b>Papan apresiasi</b>: skormu, yaitu jumlah reaksi 🧎 di pesanmu.</li>
+    <li><b>Role 【開拓者】 Pioneer</b> di profilmu: tanda bahwa kamu bergabung sebelum 1 Januari 2027 dan pernah belajar.</li>
+    <li><b>Kartu yang kamu bagikan sendiri</b>: Kartu Belajar-mu (nama, foto profil, gelar, dan angka belajar) hanya tampil di channel kalau kamu sendiri menekan <b>Bagikan ke channel</b>; begitu juga kartu peserta Mogi Shiken.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Pemilik, admin &amp; statistik<small>catatan pemakaian bot, ringkasan per warga, angka gabungan</small></span></summary>
+  <ul class="data">
+    <li><b>Untuk apa semua data ini</b>: menjalankan fitur belajar dan membership, dan memilih materi belajar serta konten Kotabi dari hitungan gabungan. Tidak dijual dan tidak dipakai untuk iklan.</li>
+    <li><b>Catatan pemakaian bot</b>: nama perintah yang kamu pakai (misalnya <code>/kotoba</code>) dan nama tombol, menu, atau formulir bot yang kamu tekan (misalnya Mulai di sini), beserta waktunya. Tombol dan formulir Feedback (dulu Kritik &amp; saran) hanya tercatat sebagai klik, tanpa nama.
+      <dl><dt>Disimpan</dt><dd>90 hari</dd>
+      <dt>Tidak tercatat</dt><dd>kata yang kamu cari (itu ada di riwayat pencarian kamus), yang kamu ketik di formulir, dan pilihanmu di menu</dd></dl></li>
+    <li><b>Klik tombol 📖 langkah berikutnya</b> (di Kartu Belajar dan Mulai di sini): unit silabus yang kamu buka, harinya, dan apakah unit itu khusus member untukmu saat itu.
+      <dl><dt>Untuk</dt><dd>hitungan gabungan di laporan mingguan pemilik: berapa klik, berapa warga, dan berapa di antaranya yang sesudah itu mencoba trial atau membeli membership. Laporan itu hanya berisi angka, tanpa nama</dd>
+      <dt>Disimpan</dt><dd>60 hari</dd></dl></li>
+    <li><b>Ringkasan pemakaian per warga</b>: pemilik dan admin Kotabi bisa melihat perintah dan tombol yang dipakai tiap warga dan kapan, misalnya untuk membantu warga baru yang belum mencoba bot.
+      <dl><dt>Kamus</dt><dd>kata yang dicari di kamus hanya mereka lihat sebagai jumlah orang per kata, tanpa nama; kata yang dicari kurang dari 3 orang tidak ditampilkan</dd></dl></li>
+    <li><b>Statistik server</b>: yang ditampilkan ke umum hanya angka gabungan tanpa nama, misalnya jumlah orang yang belajar minggu ini.</li>
+    <li><b>Analisis soal Mogi Shiken</b>: berapa persen peserta menjawab benar tiap soal dan pilihan mana yang dipilih, hanya angka gabungan.
+      <dl><dt>Untuk</dt><dd>memperbaiki mutu soal</dd>
+      <dt>Melihat</dt><dd>peserta Mogi di pembahasan, hanya bila peserta level itu minimal 5 orang supaya pilihan seseorang tidak bisa ditebak</dd></dl></li>
+    <li><b>Angka Pola hari ini</b> di #quiz-daily: jumlah yang menjawab, lalu persen benar dan pilihan salah yang paling sering dipilih hanya bila yang menjawab minimal 5 orang.</li>
+    <li><b>Persen benar per soal kuis</b>: berapa kali tiap soal dijawab dan berapa yang benar, tanpa nama.
+      <dl><dt>Melihat</dt><dd>persennya tampil di hasil soal setelah soal itu dijawab minimal 20 kali</dd></dl></li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Saran &amp; laporan<small>Kirim ke staf, laporan kesalahan ⚠️</small></span></summary>
+  <ul class="data">
+    <li><b>Laporan kesalahan</b> lewat tombol ⚠️ (kamus, contoh kalimat, soal kuis): entri yang dilaporkan, isi laporan, dan usulanmu.
+      <dl><dt>Untuk</dt><dd>supaya staff bisa memperbaikinya dan mengabarimu hasilnya</dd></dl></li>
+    <li><b>Saran lewat Kirim ke staf</b>: isi, topik, ID Discord-mu, pilihanmu soal nama dan kabar, status saranmu, dan catatan staf.
+      <dl><dt>Untuk</dt><dd>supaya staf bisa menindaklanjuti dan bot bisa mengabarimu</dd>
+      <dt>Disimpan</dt><dd>saran beserta thread-nya dihapus 12 bulan setelah saranmu ditutup (Selesai atau Tidak dikerjakan), atau 12 bulan setelah dikirim kalau belum ditutup</dd>
+      <dt>Melihat</dt><dd>staf, lewat thread di channel staf</dd></dl></li>
+    <li><b>Saran tanpa nama</b>: staf tidak melihat nama atau ID-mu. ID-mu tetap disimpan untuk batas 3 saran per hari dan untuk mengirim kabar, dan hanya bisa dilihat pemilik dan admin Kotabi lewat database bila ada penyalahgunaan.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Membership &amp; pembayaran<small>status, trial, bukti bayar, role warna, kelas intensif</small></span></summary>
+  <ul class="data">
+    <li><b>Status dan riwayat membership</b>, termasuk klaim <code>/trial</code>.</li>
+    <li><b>Data pembelian</b>: paket, nominal, bank/e-wallet pengirim, dan tautan gambar bukti bayar yang kamu kirim, beserta "sidik jari" gambarnya.
+      <dl><dt>Untuk</dt><dd>sidik jarinya untuk mendeteksi bukti yang dipakai ulang</dd>
+      <dt>Melihat</dt><dd>bukti bayar hanya dilihat staff yang memverifikasi pembayaran</dd></dl></li>
+    <li><b>Role warna buatanmu</b> (member berbayar).</li>
+    <li><b>Minat kelas intensif</b> lewat tombol 🔔 Kabari kelas intensif.
+      <dl><dt>Disimpan</dt><dd>sampai kamu dikabari bahwa kelasnya dibuka (satu DM), atau saat kamu membatalkannya</dd></dl></li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Pesan yang dibaca bot tanpa disimpan<small>jawaban kuis, #general, Shiritori, Buka di kamus</small></span></summary>
+  <ul class="data">
+    <li><b>Tidak pernah disimpan</b>: password, nomor kartu, atau data login apa pun.</li>
+    <li><b>Isi obrolan biasa</b> tidak disimpan. Bot membaca pesan hanya untuk mengenali yang dibutuhkan fiturnya, tanpa menyimpan isinya:
+      <ul class="titik kecil-titik">
+        <li>jawaban dan perintah kuis yang kamu ketik</li>
+        <li>jawaban yang kamu ketik di formulir Kata hari ini, dan kalimat tantangan Kata hari ini di thread 💬 Bahas</li>
+        <li>pesan pertamamu di #general (untuk menyapa warga baru)</li>
+        <li>kata yang kamu tulis di #quiz-shiritori (yang diterima dicatat, lihat Belajar &amp; kuis)</li>
+        <li>pesan yang kamu pilih lewat <b>Buka di kamus</b> (hanya kata Jepangnya yang dicari)</li>
+        <li>hasil kuis dari bot kuis lain di server</li>
+      </ul></li>
+    <li><b>Latihan Solo orang lain</b>: pesan yang kamu ketik di sana selama kuisnya berjalan dihapus bot tanpa disimpan, karena latihan Solo hanya untuk ditonton.</li>
+    <li><b>Pengecualian</b>: pesan yang disimpan dengan 🔖, olehmu atau warga lain, tersimpan di simpanan orang yang menyimpannya.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Layanan lain yang terlibat<small>Discord, bot kuis lain, pencarian judul, poll</small></span></summary>
+  <ul class="data">
+    <li><b>Discord</b>, tempat Kotabi berjalan.</li>
+    <li><b>Bot kuis lain</b> yang juga ada di server, untuk sebagian latihan. Laporan hasil kuis lewat bot itu tersimpan di situs penyedianya.</li>
+    <li><b>Pencarian judul</b> saat <code>/log</code> (AniList, VNDB, TMDB). Yang dikirim hanya kata yang kamu ketik.</li>
+    <li><b>Poll Discord</b> untuk pertanyaan di #announcements: pilihanmu bisa dilihat warga lain, dan bot Kotabi tidak menyimpannya.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><span>Cadangan &amp; menghapus data<small>yang ikut terhapus, yang tetap disimpan, cadangan 12 bulan</small></span></summary>
+  <ul class="data">
+    <li><b>Cadangan database</b>: database ada di server pribadi Kotabi dan dicadangkan berkala, termasuk sebelum setiap pembaruan bot.
+      <dl><dt>Disimpan</dt><dd>paling lama 12 bulan, lalu dihapus</dd>
+      <dt>Melihat</dt><dd>hanya dipegang pemilik Kotabi</dd></dl></li>
+    <li><b>Cara menghapus</b>: minta ke staff di server. Yang dihapus: data progres (termasuk Daftar salahku, Peta level, dan pilihan tag gelar), simpanan (termasuk Hafalanku, riwayat pencarian kamus, dan minat kelas intensif), catatan Gerbang Kotabi, Misi pertama, catatan DM sekali kirim, dan catatan pemakaianmu.</li>
+    <li><b>Gerbang Kotabi</b>: pesan sambutanmu di #general dan thread gerbangmu ikut dihapus. Kalau kamu keluar lalu masuk lagi, kamu lewat gerbang lagi.</li>
+    <li><b>Tetap disimpan sebagai bukti transaksi</b>: data pembelian dan membership, termasuk klaim <code>/trial</code>, supaya trial tidak bisa diambil ulang.</li>
+    <li><b>Tetap disimpan sebagai pengaman</b>: catatan jatah kamus 7 hari terakhir, catatan jatah klip anime 3 hari terakhir, dan masa tunggu ujian gelar yang masih berjalan. Catatan jatah kamus terhapus sendiri setelah 7 hari, catatan jatah klip setelah 3 hari.</li>
+    <li><b>Tetap ada, tanpa namamu</b>: laporan kesalahan yang pernah kamu kirim, hitungan dan nilai ujian gelar untuk statistik, hitungan gabungan pencarian kamus, hitungan benar per soal kuis, dan kata Shiritori yang pernah diterima (supaya rantainya tetap benar; poinnya hilang dari papan).</li>
+    <li><b>Saran lewat Kirim ke staf</b> tetap ada untuk staf, tapi ID-mu dilepas dari saran itu, jadi bot tidak lagi bisa mengabarimu. Kalau saran itu kamu kirim dengan nama, namamu dihapus dari saran di thread staf.</li>
+    <li><b>Yang tidak ikut terhapus</b>: role di Discord dan role warnamu (dicabut terpisah kalau perlu), pesanmu yang disimpan warga lain dengan 🔖 (itu simpanan mereka), dan pesan bot yang sudah terkirim di channel dengan namamu (misalnya kelulusan, juara, dan ucapan 👏), kecuali sambutan Gerbang Kotabi.</li>
+    <li><b>Cadangan lama</b>: cadangan database yang dibuat sebelum penghapusan masih memuat datamu sampai cadangan itu dihapus (paling lama 12 bulan), dan hanya dipegang pemilik Kotabi.</li>
+  </ul>
+</details>
+
+  </div>
+  <p class="kecil">Kebijakan ini bisa diperbarui dan akan diumumkan di server.</p>
 </section>
 </details>
 
