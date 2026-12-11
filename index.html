@@ -500,13 +500,13 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <div class="section-head">
     <span class="label" style="justify-self:start">Privasi</span>
     <h2>Data apa yang disimpan Kotabi</h2>
-    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 11 Desember 2026</p>
+    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 12 Desember 2026</p>
   </div>
   <div class="singkat" id="privasi-singkat">
     <h3>Singkatnya</h3>
     <ul class="titik">
       <li><b>Yang disimpan:</b> ID dan nama Discord-mu (termasuk nama romaji dari Gerbang Kotabi), progres belajar, riwayat pencarian kamus (12 bulan), catatan tombol dan perintah bot yang kamu pakai (90 hari), dan data membership termasuk tautan gambar bukti bayar.</li>
-      <li><b>Yang tampil ke warga lain dengan namamu:</b> catatan <code>/log</code>, kelulusan gelar, hasil acara, leaderboard, sambutan dan kenalanmu saat lolos Gerbang Kotabi, dan kuis yang sedang kamu kerjakan di #quiz-live dan ruang latihan terbuka.</li>
+      <li><b>Yang tampil ke warga lain dengan namamu:</b> catatan <code>/log</code>, kelulusan gelar, hasil acara, leaderboard, sambutan dan kenalanmu saat lolos Gerbang Kotabi, dan kuis yang sedang kamu kerjakan di #quiz-live. Isi ruang latihanmu terlihat oleh yang menonton atau kamu ajak, kecuali kamu menutupnya.</li>
       <li><b>Pemilik dan admin</b> bisa melihat ringkasan pemakaianmu (tombol dan perintah yang dipakai, dan kapan), misalnya untuk membantu warga baru.</li>
       <li><b>Yang tidak disimpan:</b> password, nomor kartu, dan isi obrolan biasa. Pengecualian: pesan yang disimpan dengan 🔖 dan kata Shiritori yang diterima.</li>
       <li><b>Tidak dijual</b> dan tidak dipakai untuk iklan.</li>
@@ -630,10 +630,17 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <li><b>Kuis yang sedang berjalan</b>: soal, skor, dan pesertanya, termasuk siapa yang minta ikut atau diajak ikut, dan siapa yang menjawab benar atau tidak di tiap soal (untuk Daftar salahku).
       <dl><dt>Untuk</dt><dd>supaya bisa dilanjutkan kalau bot dimulai ulang</dd>
       <dt>Disimpan</dt><dd>sampai kuisnya selesai; kuis yang terhenti dan tidak dilanjutkan dibuang saat bot dimulai ulang setelah lewat 24 jam</dd></dl></li>
-    <li><b>Ruang latihan dan bilik ujian milikmu</b> (thread di server).
-      <dl><dt>Untuk</dt><dd>supaya dipakai lagi; ruang Simulasi dipakai lagi untuk simulasi berikutnya</dd>
+    <li><b>Ruang latihan dan bilik ujian milikmu</b> (thread pribadi di #quiz-arena), dan kapan ruang latihanmu pertama kali dipakai untuk latihan khusus member.
+      <dl><dt>Untuk</dt><dd>supaya dipakai lagi; ruang Simulasi dipakai lagi untuk simulasi berikutnya; ruang latihan yang pernah berisi latihan khusus member tidak dibuka untuk warga yang bukan member</dd>
       <dt>Disimpan</dt><dd>catatan ruang Tryout dihapus setelah hasilnya diumumkan</dd>
-      <dt>Melihat</dt><dd>ruang ujian Mogi Shiken, ruang Tryout Sabtu, dan ruang Simulasi JLPT: thread pribadi di #quiz-exam, hanya kamu dan staff. Ruang latihan biasa ada di forum terbuka, jadi warga lain bisa membuka dan menonton kuismu di sana</dd></dl></li>
+      <dt>Melihat</dt><dd>hanya kamu dan staff, ditambah penonton dan tamu ruang latihanmu (butir berikut). Ruang ujian Mogi Shiken, Tryout Sabtu, Simulasi JLPT, dan bilik ujian gelar tidak pernah dibuka untuk warga lain. Ruang latihan lama di forum #quiz-solo tidak lagi terlihat oleh warga</dd></dl></li>
+    <li><b>Penonton dan tamu ruang latihanmu</b>: warga yang ditambahkan bot ke ruangmu karena menekan <b>Tonton</b> di #quiz-live, permintaan ikutnya kamu terima, atau kamu ajak.
+      <dl><dt>Untuk</dt><dd>supaya mereka bisa menonton atau ikut kuismu</dd>
+      <dt>Disimpan</dt><dd>hanya di memori bot; mereka dikeluarkan 10 menit sesudah kuisnya selesai</dd>
+      <dt>Melihat</dt><dd>selama di dalam, mereka bisa membaca seluruh isi ruangmu, termasuk pesan lama</dd></dl></li>
+    <li><b>Setelan Ruangku boleh ditonton</b> (kalau pernah kamu ubah): Ya atau Tidak, dan apakah kamu sudah diberi tahu saat ruangmu pertama kali ditonton.
+      <dl><dt>Untuk</dt><dd>Tidak = kuismu tetap tampil di #quiz-live, tanpa tombol Tonton dan Minta ikut</dd>
+      <dt>Melihat</dt><dd>tidak diumumkan</dd></dl></li>
   </ul>
 </details>
 
