@@ -275,8 +275,8 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     </article>
     <article class="card">
       <span class="ikon">⚔️</span><span class="tag gratis">Gratis</span>
-      <h3>Duel Kanji Rabu</h3>
-      <p>Tiap Rabu 20.00 WIB: tangga kanji dari Kana sampai N1, ketik bacaannya. Yang tercepat dapat poin, juaranya diumumkan.</p>
+      <h3>Duel Kanji <span data-fakta="hari-duel">Kamis</span></h3>
+      <p>Tiap <span data-fakta="hari-duel">Kamis</span> <span data-fakta="jam-duel">19.30</span> WIB: tangga kanji dari <span data-fakta="duel-tingkat-awal">Kana</span> sampai <span data-fakta="duel-tingkat-akhir">N1</span>, ketik bacaannya. Yang tercepat dapat poin, juaranya diumumkan.</p>
     </article>
     <article class="card">
       <span class="ikon">🏁</span><span class="tag gratis">Gratis</span>
@@ -317,7 +317,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <p>Naik gelar lewat ujian, dari <strong>Commoner</strong> sampai <strong>Emperor</strong>. Ada 16 gelar, semua ujiannya gratis.</p>
       <ul class="titik">
         <li>Silabus berurutan dari Pengenalan (kana) sampai N1</li>
-        <li>Kuis dan latihan tiap hari, plus Duel Kanji Rabu dan Tryout JLPT Sabtu, pukul 20.00 WIB</li>
+        <li>Kuis dan latihan tiap hari, plus Duel Kanji <span data-fakta="hari-duel">Kamis</span> <span data-fakta="jam-duel">19.30</span> WIB dan Tryout JLPT Sabtu <span data-fakta="jam-tryout">20.00</span> WIB</li>
         <li>Mogi Shiken: ujian percobaan JLPT serentak menjelang JLPT, lengkap dengan <span lang="ja">聴解</span> dan pembahasan (berikutnya menjelang JLPT Juli 2027)</li>
         <li>Catat tontonan dan bacaanmu dengan <code>/log</code></li>
       </ul>
@@ -352,7 +352,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <ul class="titik">
         <li>Silabus Pengenalan dan N5 lengkap, termasuk arti kosakata, plus 2 unit pertama tiap level N4–N1</li>
         <li>Semua ujian gelar, Commoner sampai Emperor</li>
-        <li>Latihan <code>/kuis</code> semua level (termasuk 🏁 Taklukkan deck: kuasai satu deck sampai habis, progres tersimpan, dan Daftar salahku: soal yang salah tersimpan sampai kamu benar di 2 hari berbeda), Duel Kanji Rabu, Tryout JLPT Sabtu, dan Mogi Shiken (ujian percobaan JLPT serentak, termasuk pembahasan)</li>
+        <li>Latihan <code>/kuis</code> semua level (termasuk 🏁 Taklukkan deck: kuasai satu deck sampai habis, progres tersimpan, dan Daftar salahku: soal yang salah tersimpan sampai kamu benar di 2 hari berbeda), Duel Kanji <span data-fakta="hari-duel">Kamis</span>, Tryout JLPT Sabtu, dan Mogi Shiken (ujian percobaan JLPT serentak, termasuk pembahasan)</li>
         <li>Deck khusus <code>/kuis</code> (Kanken <span lang="ja">4級</span> ke atas, Kata sulit, Nama Jepang): contoh seperempat deck, maks. 50 kartu</li>
         <li>Kamus: daftar kata, plus 10 layar detail per hari</li>
         <li>Catatan belajar <code>/log</code>, statistik, target, dan peringkat</li>
@@ -500,7 +500,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <div class="section-head">
     <span class="label" style="justify-self:start">Privasi</span>
     <h2>Data apa yang disimpan Kotabi</h2>
-    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 12 Desember 2026</p>
+    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 13 Desember 2026</p>
   </div>
   <div class="singkat" id="privasi-singkat">
     <h3>Singkatnya</h3>
@@ -602,10 +602,10 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <dt>Disimpan</dt><dd>14 hari; 50 kata terakhir di channel itu disimpan sampai tergeser kata baru</dd></dl></li>
     <li><b>Hasil Tryout Sabtu</b>: skor dan lama mengerjakan.
       <dl><dt>Disimpan</dt><dd>90 hari</dd>
-      <dt>Melihat</dt><dd>10 besar tiap level diumumkan di #quiz-exam dengan nama dan skornya</dd></dl></li>
-    <li><b>Poin musim Duel Kanji Rabu &amp; Tryout Sabtu</b>: poin tiap acara yang kamu ikuti.
+      <dt>Melihat</dt><dd>10 besar tiap level diumumkan di #honor-board dengan nama dan skornya</dd></dl></li>
+    <li><b>Poin musim Duel Kanji &amp; Tryout Sabtu</b>: poin tiap acara yang kamu ikuti.
       <dl><dt>Disimpan</dt><dd>12 bulan</dd>
-      <dt>Melihat</dt><dd>juara tiap acara dan papan musim di channel acaranya (#quiz-arena untuk Duel, #quiz-exam untuk Tryout), dan 3 besar musim tiap bulan di #honor-board, dengan nama dan poinnya</dd></dl></li>
+      <dt>Melihat</dt><dd>juara tiap acara dan leaderboard musim di kartu hasil acara itu, dan 3 besar musim tiap bulan, semuanya di #honor-board dengan nama dan poinnya</dd></dl></li>
   </ul>
   <h4>Simulasi JLPT dan Mogi Shiken</h4>
   <ul class="data">
@@ -633,7 +633,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <li><b>Ruang latihan dan bilik ujian milikmu</b> (thread pribadi di #quiz-arena), dan kapan ruang latihanmu pertama kali dipakai untuk latihan khusus member.
       <dl><dt>Untuk</dt><dd>supaya dipakai lagi; ruang Simulasi dipakai lagi untuk simulasi berikutnya; ruang latihan yang pernah berisi latihan khusus member tidak dibuka untuk warga yang bukan member</dd>
       <dt>Disimpan</dt><dd>catatan ruang Tryout dihapus setelah hasilnya diumumkan</dd>
-      <dt>Melihat</dt><dd>hanya kamu dan staff, ditambah penonton dan tamu ruang latihanmu (butir berikut). Ruang ujian Mogi Shiken, Tryout Sabtu, Simulasi JLPT, dan bilik ujian gelar tidak pernah dibuka untuk warga lain. Ruang latihan lama di forum #quiz-solo tidak lagi terlihat oleh warga</dd></dl></li>
+      <dt>Melihat</dt><dd>hanya kamu dan staff, ditambah penonton dan tamu ruang latihanmu (butir berikut). Ruang ujian Mogi Shiken, Tryout Sabtu, Simulasi JLPT, dan bilik ujian gelar tidak pernah dibuka untuk warga lain. Channel lama #quiz-solo dan #quiz-exam tidak lagi terlihat oleh warga</dd></dl></li>
     <li><b>Penonton dan tamu ruang latihanmu</b>: warga yang ditambahkan bot ke ruangmu karena menekan <b>Tonton</b> di #quiz-live, permintaan ikutnya kamu terima, atau kamu ajak.
       <dl><dt>Untuk</dt><dd>supaya mereka bisa menonton atau ikut kuismu</dd>
       <dt>Disimpan</dt><dd>hanya di memori bot; mereka dikeluarkan 10 menit sesudah kuisnya selesai</dd>
@@ -670,7 +670,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <li><b>Belajar</b>: catatan <code>/log</code> di #immersion-log, peringkat <code>/log</code>, kelulusan ujian gelar (#honor-board dan #general), daftar pemegang gelar, dan tag gelar di nama servermu (kecuali kamu lepas).</li>
     <li><b>Leaderboard</b>: papan #leaderboard dan juara di #honor-board, termasuk <b>Lihat lengkap</b> (per minggu, per bulan, dan sepanjang masa): poin kuis; poin <code>/log</code>, tanpa catatan yang kamu kirim lewat DM sejak 20 November 2026; poin Kata hari ini (ikut 1, kata yang didengar benar 2) dan jumlah hari kamu membuat kalimat; dan, di juara bulanan, poin musim Duel &amp; Tryout.</li>
     <li><b>Bintang baru</b>: di 30 hari pertamamu, jumlah hari kamu aktif belajar (kuis, <code>/log</code>, Kata hari ini, unit silabus, dan ujian gelar).</li>
-    <li><b>Acara</b>: pendaftar Mogi Shiken (daftar <b>Sudah daftar</b>), hasil Tryout dan Mogi Shiken, serta juara dan semua peserta Duel.</li>
+    <li><b>Acara</b>: pendaftar Mogi Shiken (daftar <b>Sudah daftar</b>), hasil Tryout dan Mogi Shiken, serta juara dan semua peserta Duel (kartu hasil acara di #honor-board). Pengumuman dan hasil Tryout lama di #quiz-exam tidak lagi terlihat oleh warga.</li>
     <li><b>Kuis yang sedang kamu kerjakan</b> di papan #quiz-live: jenis kuis, nomor soal, kecepatan, dan benar beruntun. Untuk ujian gelar, Tryout, Simulasi JLPT, dan Mogi Shiken hanya jenis dan nomor soalnya, tanpa skor.</li>
     <li><b>Ruang kuis</b>: permintaan ikut dan ajakan ikut, dan baris <b>sedang menonton</b> kalau kamu mengetik di latihan Solo orang lain (sekali per kuis).</li>
     <li><b>Kata hari ini</b> (#quiz-daily): daftar yang sudah menjawab beserta hari beruntunnya, tanpa benar/salahmu; kalimat yang kamu tulis sendiri di thread 💬 Bahas; dan 3 besar tiap Senin (poin dan jumlah hari membuat kalimat). Jawabanmu sendiri tidak pernah ditampilkan, hanya angka gabungan mulai 5 penjawab.</li>
