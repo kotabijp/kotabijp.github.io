@@ -201,6 +201,11 @@ ul.data .kecil-titik { margin-top: 8px; gap: 4px; font-size: .92rem; }
 
 footer { padding-block: 40px 56px; font-size: .9rem; color: var(--muted); display: grid; gap: 10px; }
 footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; color: var(--ink); }
+.mulai-isi { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 900px) { .mulai-isi { grid-template-columns: minmax(0, 360px) 1fr; } .mulai-isi .langkah { grid-template-columns: 1fr; } }
+.video-langkah { margin: 0; padding: 0; overflow: hidden; box-shadow: 8px 8px 0 var(--yel); justify-self: center; width: 100%; max-width: 360px; }
+.video-langkah video { display: block; width: 100%; height: auto; aspect-ratio: 540 / 676; background: #222122; }
+.video-langkah figcaption { font-size: .85rem; color: var(--muted); padding: 10px 16px 12px; }
 </style>
 </head>
 <body>
@@ -339,10 +344,18 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <span class="label" style="justify-self:start">Cara mulai</span>
     <h2>Mulai dalam 3 langkah</h2>
   </div>
+  <div class="mulai-isi">
+  <figure class="card video-langkah">
+    <video controls muted loop playsinline preload="none" poster="langkah-pertama.jpg" width="540" height="676" aria-label="Langkah pertama sesudah gabung: tur Kotabi Gate di Discord">
+      <source src="langkah-pertama.mp4" type="video/mp4">
+    </video>
+    <figcaption>Langkah pertama sesudah gabung · contoh layar bot Kotabi, tanpa suara</figcaption>
+  </figure>
   <div class="langkah">
     <div class="card"><h3>Instal Discord</h3><p class="muted">Gratis, di HP atau laptop.</p></div>
     <div class="card"><h3>Gabung server Kotabi</h3><p class="muted">Lewat tombol <a href="https://discord.gg/cxHhQbK275">Gabung gratis di Discord</a>.</p></div>
-    <div class="card"><h3>Tekan <span class="tombol">🧭 Mulai di sini</span></h3><p class="muted">Pilih levelmu, bot menunjukkan langkah pertama.</p></div>
+    <div class="card"><h3>Ikuti Kotabi Gate</h3><p class="muted">Tur singkat di ruang pribadimu: setujui aturan, pilih nama romaji dan level, lalu kerjakan misi pertama. Sesudah itu semua channel terbuka.</p></div>
+  </div>
   </div>
 
   <h3 style="margin-top:44px;margin-bottom:16px;font-size:1.4rem">Gratis sampai N5</h3>
@@ -521,7 +534,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <div class="section-head">
     <span class="label" style="justify-self:start">Privasi</span>
     <h2>Data apa yang disimpan Kotabi</h2>
-    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 21 Desember 2026</p>
+    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 22 Desember 2026</p>
   </div>
   <div class="singkat" id="privasi-singkat">
     <h3>Singkatnya</h3>
@@ -529,8 +542,8 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <li><b>Yang disimpan:</b> ID dan nama Discord-mu (termasuk nama romaji dari Kotabi Gate), progres belajar, riwayat pencarian kamus (12 bulan), catatan tombol dan perintah bot yang kamu pakai (90 hari), dan data membership termasuk tautan gambar bukti bayar.</li>
       <li><b>Yang tampil ke warga lain dengan namamu:</b> catatan <code>/log</code>, kelulusan gelar, hasil acara, leaderboard, sambutan di #general dan post kenalanmu di #introductions, dan kuis yang sedang kamu kerjakan di #quiz-live. Isi ruang latihanmu terlihat oleh yang menonton atau kamu ajak, kecuali kamu menutupnya.</li>
       <li><b>Pemilik dan admin</b> bisa melihat ringkasan pemakaianmu dan Jejak satu warga: kegiatanmu per hari sampai 90 hari ke belakang (kuis, unit, ujian, immersion, membership, dan lainnya), tanpa kata yang kamu tulis. Jejak-mu hanya bisa dibuka atau diunduh sesudah tercatat di channel laporan staff.</li>
-      <li><b>Yang tidak disimpan:</b> password, nomor kartu, dan isi obrolan biasa. Pengecualian: pesan yang disimpan dengan 🔖 dan kata Shiritori yang diterima.</li>
-      <li><b>Tidak dijual</b> dan tidak dipakai untuk iklan.</li>
+      <li><b>Balasan "Hanya kamu yang bisa melihat ini"</b> juga dilihat <b>pemilik</b> Kotabi (bukan admin) lewat Layar warga, paling lama 24 jam, untuk membantu kalau kamu kesusahan. Isi layar kamus dan Feedback tidak ikut.</li>
+      <li><b>Yang tidak disimpan:</b> password, nomor kartu, dan isi obrolan biasa. Pengecualian: pesan yang disimpan dengan 🔖 dan kata Shiritori yang diterima. Datamu <b>tidak dijual</b> dan tidak dipakai untuk iklan.</li>
       <li><b>Hapus data:</b> minta ke staff. Data pembelian tetap disimpan sebagai bukti transaksi, dan cadangan database lama masih memuat datamu paling lama 12 bulan.</li>
     </ul>
   </div>
@@ -601,7 +614,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <summary><span>Belajar &amp; kuis<small>progres, gelar, Hafalanku, kuis harian, acara, Simulasi &amp; Mogi</small></span></summary>
   <h4>Progres</h4>
   <ul class="data">
-    <li><b>Silabus dan ujian gelar</b>: unit silabus (yang lulus, dan unit 🆕 yang sudah kamu buka), dan hasil ujian gelar (lulus atau tidak, berapa jawaban benar dan salah, dan kenapa ujian berakhir: batas salah, dihentikan, atau soal habis).
+    <li><b>Silabus dan ujian gelar</b>: unit silabus dan tes akhir bagian (yang lulus, dan unit 🆕 yang sudah kamu buka), dan hasil ujian gelar (lulus atau tidak, berapa jawaban benar dan salah, dan kenapa ujian berakhir: batas salah, dihentikan, atau soal habis).
       <dl><dt>Untuk</dt><dd>progresmu; nilai ujian untuk statistik ujian dan Jejak satu warga</dd>
       <dt>Melihat</dt><dd>kelulusan ujian gelar diumumkan di #honor-board dan #general</dd></dl></li>
     <li><b>Tag gelar di nama</b>: kalau kamu menekan 🏷️ Lepas tag, pilihan itu dan kapan (dihapus lagi kalau kamu menekan Pasang tag).
@@ -610,9 +623,19 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <dl><dt>Untuk</dt><dd>cadangan untuk mengembalikannya, bahan laporan pemilik, dan Jejak satu warga (hanya kapan dan apakah DM-nya terkirim, tanpa nama server lama dan barumu)</dd></dl></li>
     <li><b>Catatan <code>/log</code></b> beserta targetmu, dan apakah dicatat lewat DM.
       <dl><dt>Melihat</dt><dd>catatan di #immersion-log; catatan lewat DM sejak 20 November 2026 tidak masuk leaderboard</dd></dl></li>
-    <li><b>Hafalanku</b>: kartu beserta jadwal ulangnya (termasuk kartu dari 🏁 Taklukkan deck yang masih menunggu giliran), berapa kartu baru mulai kamu ulang tiap hari, riwayat ulangan (kapan tiap kartu kamu ulang dan tombol yang kamu pilih), dan pengingatnya kalau kamu nyalakan.
+    <li><b>⏱️ Timer immersion</b>: jenis timer yang terakhir kamu pakai, kapan timer terakhirmu mulai dan selesai, dan selama timer jalan, kapan mulainya dan di server mana kamu memulainya.
+      <dl><dt>Untuk</dt><dd>mencatat menitnya saat kamu menekan ⏹ Selesai, satu DM kalau timer jalan lebih dari 3 jam, dan supaya waktu yang sudah tercatat timer tidak dihitung lagi sebagai Listening Time otomatis</dd>
+      <dt>Disimpan</dt><dd>waktu mulai dikosongkan saat timer selesai atau dibuang; timer yang dibiarkan lebih dari 7 hari dibuang</dd></dl></li>
+    <li><b>Listening Time otomatis</b>: berapa detik klip /reibun, rekaman Kuis Dengar, dan klip Kuis Klip anime yang dikirim untukmu tiap hari, dan kapan rekaman terakhir selesai. Hasilnya satu catatan <code>/log</code> per hari bertanda otomatis.
+      <dl><dt>Untuk</dt><dd>menambah Listening Time-mu tanpa formulir, tanpa menghitung dua kali waktu yang tumpang tindih atau yang sudah tercatat timer</dd>
+      <dt>Disimpan</dt><dd>rincian detiknya 8 hari; catatan <code>/log</code>-nya seperti catatan lain</dd>
+      <dt>Melihat</dt><dd>tidak dikirim ke #immersion-log</dd></dl></li>
+    <li><b>Hafalanku</b>: kartu beserta jadwal ulangnya (termasuk kartu dari 🏁 Taklukkan deck yang masih menunggu giliran), berapa kartu baru mulai kamu ulang tiap hari, riwayat ulangan (kapan tiap kartu kamu ulang, nilainya, dan apakah nilainya dari tombolmu atau dari jawaban yang kamu ketik), dan pengingatnya kalau kamu nyalakan.
       <dl><dt>Untuk</dt><dd>mengatur jadwal ulang, dan jatah 20 kartu baru sehari dari antrean Taklukkan deck</dd>
       <dt>Disimpan</dt><dd>riwayat ulangan ikut terhapus saat kartunya kamu keluarkan</dd></dl></li>
+    <li><b>Cara jawab Hafalanku</b> yang kamu pilih (disimpan hanya kalau kamu memilih tombol; ketik itu bawaannya), dan ketikan yang kamu terima sendiri lewat <b>Jawabanku juga benar</b>, paling banyak 10 per kartu. Ketikan lain hanya dinilai, tidak disimpan.
+      <dl><dt>Untuk</dt><dd>ketikan itu diterima lagi untuk kartu itu saja</dd>
+      <dt>Disimpan</dt><dd>ketikan ikut terhapus saat kartunya kamu keluarkan</dd></dl></li>
     <li><b>🏁 Taklukkan deck</b>: kartu deck yang sudah kamu kuasai (bukan jawabanmu per soal), dan kapan kartunya kamu simpan ke Hafalanku.
       <dl><dt>Untuk</dt><dd>supaya kartu itu tidak ditawarkan lagi</dd></dl></li>
     <li><b>Daftar salahku</b>: soal yang kamu jawab salah, lewati, atau habis waktunya (termasuk soal Simulasi JLPT dan Mogi Shiken yang salah atau kosong; di kuis bareng hanya soal yang kamu jawab), berapa kali salah, dan hari kamu menjawabnya benar.
@@ -688,9 +711,9 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <summary><span>Kamus, klip &amp; simpanan<small>riwayat pencarian, jatah kamus, 🔖, klip anime</small></span></summary>
   <ul class="data">
     <li><b>Riwayat pencarian kamus</b>: kata yang kamu cari dan buka di kamus Kotabi.
-      <dl><dt>Untuk</dt><dd>saran pencarianmu (kata yang terakhir kamu buka muncul saat kolom pencarian masih kosong), kata yang paling sering kamu buka di menu Kamus, tanda ✅ Kamus di daftar ✨ Fitur member-mu, dan jumlah kata yang kamu buka sebulan terakhir di DM pengingat 3 hari sebelum masa membermu habis; juga untuk memilih materi belajar serta konten Kotabi</dd>
+      <dl><dt>Untuk</dt><dd>saran pencarianmu (kata terakhir yang kamu buka), kata yang paling sering kamu buka di menu Kamus, Catatanmu di kamus (berapa kali kamu membuka entri itu), tanda ✅ Kamus di daftar ✨ Fitur member-mu, dan jumlah kata yang kamu buka sebulan terakhir di DM 3 hari sebelum masa membermu habis; juga untuk memilih materi belajar serta konten Kotabi</dd>
       <dt>Disimpan</dt><dd>12 bulan, lalu hanya tersisa sebagai hitungan gabungan tanpa nama</dd>
-      <dt>Melihat</dt><dd>saran, kata tersering, tanda ✅, dan jumlah di DM hanya untukmu. Tidak dijual atau dibagikan</dd></dl></li>
+      <dt>Melihat</dt><dd>saran, kata tersering, Catatanmu, tanda ✅, dan jumlah di DM hanya untukmu. Tidak dijual atau dibagikan</dd></dl></li>
     <li><b>Catatan jatah kamus</b>: berapa layar detail dan halaman daftar kamus yang kamu buka tiap jam (jumlahnya saja).
       <dl><dt>Untuk</dt><dd>jatah harian gratis, dan mencegah isi kamus disalin besar-besaran. Kalau polanya tidak wajar (ratusan dalam sehari), staff dan Court Scribe diberi tahu di channel laporan staff</dd>
       <dt>Disimpan</dt><dd>7 hari</dd></dl></li>
@@ -698,8 +721,13 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <li><b>Klip anime</b> di <code>/reibun</code> (member): kalimat yang klipnya kamu putar dan waktunya.
       <dl><dt>Untuk</dt><dd>jatah klip harian dan batas per menit</dd>
       <dt>Disimpan</dt><dd>3 hari</dd></dl></li>
-    <li><b>Setelan klip</b>: sakelar 🎬 Klip-mu (nyala/mati), 🎧 Dengar dulu (nyala/mati), berapa kali catatan cara mematikan klip sudah tampil, dan apakah kamu pernah memutar klip (ya/tidak).
-      <dl><dt>Untuk</dt><dd>yang terakhir: tanda ✅ di daftar ✨ Fitur member-mu</dd></dl></li>
+    <li><b>Setelan klip</b>: sakelar 🎬 Klip-mu (nyala/mati), 🎧 Dengar dulu (nyala/mati), berapa kali catatan cara mematikan klip sudah tampil, apakah kamu pernah memutar klip (ya/tidak), dan berapa klip yang pernah kamu putar (jumlahnya saja).
+      <dl><dt>Untuk</dt><dd>tanda ✅ di daftar ✨ Fitur member-mu, rekap akhir trial, dan tombol 🔒 Klip yang menyebut jumlah klipmu sesudah masa member atau trial berakhir</dd>
+      <dt>Melihat</dt><dd>hanya kamu</dd></dl></li>
+    <li><b>Bonus klip Mabar</b>: jumlah jawaban benarmu di Mabar #quiz-arena (deck N5–N1) per hari.
+      <dl><dt>Untuk</dt><dd>bonus klip anime hari itu (+1 klip tiap 10 jawaban benar, paling banyak 3) dan kemajuannya di kartu skor</dd>
+      <dt>Disimpan</dt><dd>3 hari</dd>
+      <dt>Melihat</dt><dd>kemajuanmu tampil di kartu skor Mabar yang terlihat pemain lain</dd></dl></li>
   </ul>
 </details>
 
@@ -724,7 +752,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 </details>
 
 <details>
-  <summary><span>Pemilik, admin &amp; statistik<small>catatan pemakaian bot, ringkasan dan Jejak per warga, angka gabungan</small></span></summary>
+  <summary><span>Pemilik, admin &amp; statistik<small>catatan pemakaian bot, ringkasan dan Jejak per warga, Layar warga, angka gabungan</small></span></summary>
   <ul class="data">
     <li><b>Untuk apa semua data ini</b>: menjalankan fitur belajar dan membership, dan memilih materi belajar serta konten Kotabi dari hitungan gabungan. Tidak dijual dan tidak dipakai untuk iklan.</li>
     <li><b>Catatan pemakaian bot</b>: nama perintah yang kamu pakai (misalnya <code>/kotoba</code>) dan nama tombol, menu, atau formulir bot yang kamu tekan (misalnya Mulai di sini), beserta waktunya. Tombol dan formulir Feedback (dulu Kritik &amp; saran) hanya tercatat sebagai klik, tanpa nama.
@@ -740,6 +768,13 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <dl><dt>Untuk</dt><dd>misalnya membantu warga baru</dd>
       <dt>Melihat</dt><dd>hanya pemilik dan admin (Administrator server), bukan staff biasa</dd></dl></li>
     <li><b>Catatan setiap Jejak dibuka atau diunduh</b>: satu baris tanpa ping (siapa membuka atau mengunduh Jejak siapa, dan rentang harinya), dikirim sebelum Jejak tampil atau berkasnya dikirim. Kalau catatan itu gagal terkirim, Jejak tidak dibuka dan berkas tidak dikirim.
+      <dl><dt>Melihat</dt><dd>staff dan Court Scribe, di channel laporan staff</dd></dl></li>
+    <li><b>Layar warga</b>: salinan balasan bot yang hanya terlihat olehmu ("Hanya kamu yang bisa melihat ini"): teks, kartu, dan tombolnya (tidak bisa ditekan), perintah atau tombol asalnya, dan waktunya. Pemilik melihatnya langsung saat muncul.
+      <dl><dt>Untuk</dt><dd>membantu kalau kamu kesusahan memakai bot</dd>
+      <dt>Disimpan</dt><dd>di memori bot saja: 24 jam, paling banyak 30 tampilan, hilang saat bot menyala ulang atau datamu dihapus</dd>
+      <dt>Melihat</dt><dd>hanya pemilik Kotabi, bukan admin atau staff</dd></dl></li>
+    <li><b>Yang tidak disalin ke Layar warga</b>: isi layar kamus (pemilik hanya melihat tulisan "layar kamus", jadi kata yang kamu cari tetap hanya terlihat sebagai jumlah orang per kata), semua layar Feedback (juga tidak tercatat bahwa kamu membukanya), pesan di channel, dan DM dari bot.</li>
+    <li><b>Catatan setiap Layar warga dibuka</b>: satu baris tanpa ping (pemilik membuka layar siapa), dikirim sebelum salinannya tampil. Kalau catatan itu gagal terkirim, salinannya tidak ditampilkan.
       <dl><dt>Melihat</dt><dd>staff dan Court Scribe, di channel laporan staff</dd></dl></li>
     <li><b>Yang tampil di Jejak</b>: <i>Tombol &amp; perintah</i>; <i>Belajar</i> (unit silabus, klik 📖, kuis harian, Taklukkan deck, Daftar salahku, Peta level, Siap ujian, Hafalanku, Kata dan Pola hari ini, Shiritori, pengingat belajar); <i>Ujian, gelar &amp; acara</i> (ujian gelar, Tryout, Duel, Mogi Shiken, Simulasi JLPT, tag dan pemindahan gelar); <i>Immersion</i> (catatan <code>/log</code> dan target); <i>Kotabi Gate &amp; misi pertama</i> (juga DM satu pertanyaan, level awal, tujuan belajar); <i>Perkenalan</i> (kapan post kenalan dibuat, dan kapan dihapus olehmu atau staff); <i>Membership &amp; kelas</i> (status, riwayat, trial, pembelian, antrean kelas). Isinya hanya jenis kegiatan, waktu, angka, dan nama dari bot.</li>
     <li><b>Yang tidak pernah tampil di Jejak</b>: teks kenalan dan isi post kenalanmu, nama romaji yang pernah kamu pilih dan usulan nama, judul dan komentar catatan <code>/log</code>, kata Shiritori, isi kartu Hafalanku dan kartu kuis, isi soal dan jawaban yang kamu pilih, alasan gagal dan unit yang salah di ujian gelar, catatan staff, alasan perubahan membership dan siapa staff yang memprosesnya, bukti bayar, bank pengirim, nominal, pembelian yang belum kamu kirim, serta klik dan formulir Feedback. Riwayat pencarian kamus, laporan kesalahan, dan saran lewat Kirim ke staff tidak dibaca sama sekali.</li>
@@ -770,6 +805,20 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <summary><span>Membership &amp; pembayaran<small>status, trial, bukti bayar, role warna, kelas</small></span></summary>
   <ul class="data">
     <li><b>Status dan riwayat membership</b>, termasuk klaim <code>/trial</code>.</li>
+    <li><b>Rekap akhir trial</b>: jumlah klip yang sudah kamu putar saat trial dimulai.
+      <dl><dt>Untuk</dt><dd>menghitung klip yang kamu putar selama trial di DM rekap sehari sebelum trial berakhir</dd>
+      <dt>Melihat</dt><dd>hanya kamu</dd></dl></li>
+    <li><b>🏆 Juara belajar bulanan</b>: hari belajarmu tiap bulan dihitung dari data yang sudah ada (kuis, unit silabus, catatan <code>/log</code>, Hafalanku), tanpa catatan baru. Untuk pemenang disimpan bulan, gelar, jumlah hari belajar, dan jawaban izin namanya.
+      <dl><dt>Untuk</dt><dd>memilih juara rajin dan juara naik (hadiah Companion 1 bulan, tanpa undian), dan kemajuanmu bulan ini di Mulai di sini</dd>
+      <dt>Disimpan</dt><dd>data pemenang 13 bulan</dd>
+      <dt>Melihat</dt><dd>kemajuanmu hanya untukmu. Namamu disebut di #announcements hanya kalau kamu menjawab boleh; kalau tidak, ditulis "seorang warga"</dd></dl></li>
+    <li><b>Link undang teman</b>: link undangan Discord pribadimu, dibuat saat kamu menekan 🤝 Undang teman.
+      <dl><dt>Untuk</dt><dd>mengenali teman yang masuk lewat link-mu</dd>
+      <dt>Disimpan</dt><dd>sampai kamu keluar server (link-nya ikut dihapus)</dd></dl></li>
+    <li><b>Hadiah undang teman</b>: siapa yang masuk lewat link siapa, kapan masuk, dan status hadiahnya. Hari belajar temanmu dihitung dari data yang sudah ada, tanpa catatan baru.
+      <dl><dt>Untuk</dt><dd>hadiah Companion +7 hari sesudah temanmu belajar 3 hari dalam 14 hari pertamanya, dan supaya satu orang hanya dihitung sekali</dd>
+      <dt>Disimpan</dt><dd>13 bulan sesudah selesai; tetap disimpan saat hapus data (bukti hadiah)</dd>
+      <dt>Melihat</dt><dd>pengundang melihat jumlah dan kemajuan temannya tanpa nama</dd></dl></li>
     <li><b>Data pembelian</b>: paket, nominal, bank/e-wallet pengirim, dan tautan gambar bukti bayar yang kamu kirim, beserta "sidik jari" gambarnya.
       <dl><dt>Untuk</dt><dd>sidik jarinya untuk mendeteksi bukti yang dipakai ulang</dd>
       <dt>Melihat</dt><dd>bukti bayar hanya dilihat staff yang memverifikasi pembayaran</dd></dl></li>
@@ -808,24 +857,25 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 </details>
 
 <details>
-  <summary><span>Layanan lain yang terlibat<small>Discord, bot kuis lain, pencarian judul, poll</small></span></summary>
+  <summary><span>Layanan lain yang terlibat<small>Discord, bot kuis lain, pencarian judul, poll, Cloudflare R2</small></span></summary>
   <ul class="data">
     <li><b>Discord</b>, tempat Kotabi berjalan.</li>
     <li><b>Bot kuis lain</b> yang juga ada di server, untuk sebagian latihan. Laporan hasil kuis lewat bot itu tersimpan di situs penyedianya.</li>
     <li><b>Pencarian judul</b> saat <code>/log</code> (AniList, VNDB, TMDB). Yang dikirim hanya kata yang kamu ketik.</li>
     <li><b>Poll Discord</b> untuk pertanyaan di #announcements: pilihanmu bisa dilihat warga lain, dan bot Kotabi tidak menyimpannya.</li>
+    <li><b>Cloudflare R2</b>: tempat cadangan database terenkripsi (lihat Cadangan &amp; menghapus data).</li>
   </ul>
 </details>
 
 <details>
   <summary><span>Cadangan &amp; menghapus data<small>yang ikut terhapus, yang tetap disimpan, cadangan 12 bulan</small></span></summary>
   <ul class="data">
-    <li><b>Cadangan database</b>: database ada di server pribadi Kotabi dan dicadangkan berkala, termasuk sebelum setiap pembaruan bot.
+    <li><b>Cadangan database</b>: database ada di server pribadi Kotabi dan dicadangkan berkala, termasuk sebelum setiap pembaruan bot, dan tiap malam disalin dalam bentuk terenkripsi ke Cloudflare R2 (penyimpanan awan). Kuncinya hanya dipegang pemilik Kotabi, jadi Cloudflare tidak bisa membuka isinya.
       <dl><dt>Disimpan</dt><dd>paling lama 12 bulan, lalu dihapus</dd>
       <dt>Melihat</dt><dd>hanya dipegang pemilik Kotabi</dd></dl></li>
     <li><b>Cara menghapus</b>: minta ke staff di server. Yang dihapus: data progres (termasuk Daftar salahku, Peta level, dan pilihan tag gelar), simpanan (termasuk Hafalanku, riwayat pencarian kamus, serta antrean, waktu luang, dan formulir kelas), catatan Kotabi Gate, post kenalanmu, Misi pertama, catatan DM sekali kirim, dan catatan pemakaianmu. Penghapusannya dicatat satu baris (siapa menghapus data siapa) di channel laporan yang dibaca staff dan Court Scribe.</li>
     <li><b>Kotabi Gate</b>: pesan sambutanmu di #general, post kenalanmu di #introductions beserta balasannya, dan thread Gate-mu ikut dihapus. Kalau kamu keluar lalu masuk lagi, kamu lewat Gate lagi.</li>
-    <li><b>Tetap disimpan sebagai bukti transaksi</b>: data pembelian (termasuk kursi kelas dan pengembalian dana) dan membership, termasuk klaim <code>/trial</code>, supaya trial tidak bisa diambil ulang.</li>
+    <li><b>Tetap disimpan sebagai bukti transaksi</b>: data pembelian (termasuk kursi kelas dan pengembalian dana) dan membership, termasuk klaim <code>/trial</code>, supaya trial tidak bisa diambil ulang, serta catatan hadiah undang teman, supaya satu teman hanya dihitung sekali.</li>
     <li><b>Tetap disimpan sebagai pengaman</b>: catatan jatah kamus 7 hari terakhir, catatan jatah klip anime 3 hari terakhir, dan masa tunggu ujian gelar yang masih berjalan. Catatan jatah kamus terhapus sendiri setelah 7 hari, catatan jatah klip setelah 3 hari.</li>
     <li><b>Tetap ada, tanpa namamu</b>: laporan kesalahan yang pernah kamu kirim, hitungan dan nilai ujian gelar untuk statistik, hitungan gabungan pencarian kamus, hitungan benar per soal kuis, dan kata Shiritori yang pernah diterima (supaya rantainya tetap benar; poinnya hilang dari papan).</li>
     <li><b>Saran lewat Kirim ke staff</b> tetap ada untuk staff, tapi ID-mu dilepas dari saran itu, jadi bot tidak lagi bisa mengabarimu. Kalau saran itu kamu kirim dengan nama, namamu dihapus dari saran di thread staff.</li>
