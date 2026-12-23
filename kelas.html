@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelas N5 Kotabi</title>
+<meta name="description" content="Kelas live bahasa Jepang dari nol di Discord: 8 pertemuan, maksimal 8 orang, uang kembali penuh kalau tidak cocok sesudah sesi pertama.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kelas bahasa Jepang dari nol, maksimal 8 orang">
+<meta property="og:description" content="8 pertemuan live di Discord. Tidak cocok sesudah sesi pertama? Uang kembali penuh.">
+<meta property="og:image" content="https://kotabijp.github.io/og.png">
+<meta property="og:url" content="https://kotabijp.github.io/kelas.html">
+<meta name="theme-color" content="#222122">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#FEFDF2, #222122); --grid: light-dark(#EDF0F4, #2B2A2B); --ink: light-dark(#222122, #FEFDF2);
+  --muted: light-dark(#6B6862, #A8A49B); --yel: #FFDA56; --card: light-dark(#FFFFFF, #2B2A2B);
+  --line: light-dark(#222122, #5A5757); --soft: light-dark(#F4F2E6, #343233);
+  --band: light-dark(#222122, #FFDA56); --band-ink: light-dark(#FEFDF2, #222122); --band-muted: light-dark(#A8A49B, #4A4636);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background-color: var(--bg); color: var(--ink); overflow-x: clip;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  font: 500 17px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+[lang=ja] { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 20px; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; font-weight: 800; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.3rem); letter-spacing: -.02em; line-height: 1.1; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -.01em; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+.muted { color: var(--muted); }
+section { padding-block: 44px; }
+@media (max-width: 860px) { section { padding-block: 28px; } }
+.kepala { display: grid; gap: 10px; margin-bottom: 26px; max-width: 46rem; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; font-weight: 800; text-decoration: none;
+  border-radius: 999px; padding: .8em 1.4em; border: 2px solid var(--line); background: var(--card); min-height: 48px; }
+.btn-main { background: var(--yel); color: #222122; border-color: #222122; }
+.btn:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; }
+.tombol { display: flex; gap: 12px; flex-wrap: wrap; }
+ul.titik { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+ul.titik li { position: relative; padding-left: 22px; }
+ul.titik li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 3px;
+  background: var(--yel); border: 2px solid var(--line); }
+
+nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 18px; }
+.logo { font-weight: 800; font-size: 1.6rem; letter-spacing: -.03em; text-decoration: none;
+  background: linear-gradient(transparent 58%, var(--yel) 58%, var(--yel) 90%, transparent 90%); padding: 0 .1em; }
+nav div { display: flex; gap: 16px; font-weight: 700; font-size: .95rem; }
+nav div a { text-decoration: none; padding-block: 10px; }
+
+.hero { display: grid; gap: 34px; align-items: center; padding-block: 22px 44px; }
+@media (min-width: 900px) { .hero { grid-template-columns: 1.05fr .95fr; } }
+.hero > div { display: grid; gap: 20px; }
+.hero p { font-size: 1.12rem; max-width: 34rem; }
+.layar { margin: 0; box-shadow: 8px 8px 0 var(--yel); padding: 0; overflow: hidden; }
+.layar figcaption { padding: 12px 18px 14px; font-size: .9rem; color: var(--muted); border-top: 2px solid var(--line); }
+
+.fakta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.fakta div { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.fakta dt { color: var(--muted); font-size: .92rem; }
+.fakta dd { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.25; }
+@media (max-width: 860px) { .fakta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .fakta dd { font-size: 1.2rem; } .fakta div { padding: 14px; } }
+
+.tiga { display: grid; gap: 18px; }
+@media (min-width: 860px) { .tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dua { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tiga .card, .dua .card { display: grid; gap: 14px; align-content: start; }
+.dua { display: grid; gap: 18px; }
+.sorot { box-shadow: 8px 8px 0 var(--yel); }
+
+.menit { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.menit li { display: grid; grid-template-columns: 3.6em 1fr; gap: 12px; align-items: center; }
+.menit b { font-variant-numeric: tabular-nums; text-align: right; }
+.menit span { display: block; background: var(--soft); border: 2px solid var(--line); border-radius: 10px; padding: 6px 12px; line-height: 1.35;
+  width: max(var(--w), 11.5em); max-width: 100%; }
+.menit .k { background: var(--yel); color: #222122; }
+.geser { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-top: 24px; }
+.geser img { flex: 0 0 min(84%, 460px); scroll-snap-align: start; border: 2px solid var(--line); border-radius: 14px; }
+
+ol.langkah { margin: 0; padding: 0; list-style: none; counter-reset: l; display: grid; gap: 14px; }
+ol.langkah li { counter-increment: l; position: relative; padding-left: 44px; }
+ol.langkah li::before { content: counter(l); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--yel); color: #222122; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+
+.faq { display: grid; gap: 12px; max-width: 52rem; }
+details { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 4px 20px; }
+summary { cursor: pointer; font-weight: 800; padding-block: 14px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
+details[open] > summary::after { content: "−"; }
+details p { padding-bottom: 16px; }
+
+.band { background: var(--band); color: var(--band-ink); border-radius: 28px; padding: 44px 26px; text-align: center; display: grid; gap: 16px; justify-items: center; }
+.band p { color: var(--band-muted); max-width: 36rem; }
+.band .btn-main { border-color: var(--band-ink); }
+:root[data-theme=dark] .band .btn-main { background: #222122; color: #FEFDF2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .band .btn-main { background: #222122; color: #FEFDF2; } }
+footer { padding-block: 34px 52px; font-size: .9rem; color: var(--muted); display: grid; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav aria-label="Utama">
+  <a class="logo" href="./">kotabi</a>
+  <div><a href="#sesi">Isi sesi</a><a href="#daftar">Daftar</a><a href="#tanya">Tanya jawab</a></div>
+</nav>
+
+<div class="hero">
+  <div>
+    <h1>Kelas bahasa Jepang dari nol, maksimal 8 orang</h1>
+    <p>Delapan pertemuan live di Discord. Tiap sesi punya satu misi, seperti kenalan atau belanja, dan kamu mempraktikkannya langsung, bukan hanya mendengarkan.</p>
+    <div class="tombol">
+      <a class="btn btn-main" href="https://discord.gg/cxHhQbK275">Gabung lewat Discord</a>
+      <a class="btn" href="#sesi">Lihat isi satu sesi</a>
+    </div>
+  </div>
+  <figure class="card layar">
+    <img src="kelas-slide-salam.webp" width="1280" height="720" alt="Slide sesi 1: empat salam menurut waktu, dari ohayou gozaimasu sampai oyasuminasai">
+    <figcaption>Slide asli dari sesi 1, Salam &amp; angka</figcaption>
+  </figure>
+</div>
+
+<dl class="fakta">
+  <div><dt>Mulai dari</dt><dd>Nol, N5</dd></div>
+  <div><dt>Isi satu bagian</dt><dd>8 × 90 menit</dd></div>
+  <div><dt>Isi kelas</dt><dd>3–8 orang</dd></div>
+  <div><dt>Kalau tidak cocok</dt><dd>Uang kembali</dd></div>
+</dl>
+
+<section id="hasil">
+  <div class="kepala">
+    <h2>Yang bisa kamu lakukan sesudahnya</h2>
+    <p class="muted">N5 dibagi tiga bagian. Kamu bayar per bagian dan boleh berhenti di bagian mana pun.</p>
+  </div>
+  <div class="tiga">
+    <article class="card sorot">
+      <h3>Bagian 1 · mulai di sini</h3>
+      <ul class="titik">
+        <li>Menyapa orang yang tepat, dari pagi sampai malam</li>
+        <li>Memperkenalkan diri dan bertanya balik</li>
+        <li>Bertanya harga, nama benda, dan letaknya</li>
+        <li>Menyebut dan menangkap jam, hari, dan tanggal</li>
+        <li>Menceritakan kegiatan harianmu</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Bagian 2</h3>
+      <ul class="titik">
+        <li>Menyebut tujuan, kendaraan, dan teman pergi</li>
+        <li>Mengajak, menerima, dan menolak dengan halus</li>
+        <li>Memesan makanan dan minuman</li>
+        <li>Menggambarkan orang, benda, dan tempat</li>
+        <li>Bercerita soal keluarga dan hobi</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Bagian 3</h3>
+      <ul class="titik">
+        <li>Meminta tolong dengan sopan</li>
+        <li>Menyampaikan keluhan badan atau sakit</li>
+        <li>Menanyakan jalan dan mengikuti petunjuk arah</li>
+        <li>Menceritakan liburan yang sudah lewat</li>
+        <li>Menulis pesan pendek</li>
+      </ul>
+    </article>
+  </div>
+  <p class="muted" style="margin-top:18px">Tiap bagian ditutup tes akhir bergaya JLPT: kosakata, tata bahasa, membaca, dan mendengar. Lulus berarti minimal 85% benar di setiap jenis soal.</p>
+</section>
+
+<section id="sesi">
+  <div class="kepala">
+    <h2>Isi satu sesi, 90 menit</h2>
+    <p class="muted">Urutannya sama di tiap sesi, jadi kamu tahu apa yang akan terjadi. Kamera tidak perlu menyala, dan salah itu bagian dari latihan.</p>
+  </div>
+  <ol class="menit">
+    <li><b>10</b><span style="--w:40%">Pemanasan, mengingat sesi lalu</span></li>
+    <li><b>5</b><span style="--w:20%">Misi hari ini</span></li>
+    <li><b>25</b><span style="--w:100%">Dua pola pertama: menebak dulu, lalu latihan bersama</span></li>
+    <li><b>5</b><span style="--w:20%">Istirahat</span></li>
+    <li><b>20</b><span style="--w:80%">Dua pola berikutnya</span></li>
+    <li><b>20</b><span class="k" style="--w:80%">Praktik misi berpasangan, kamu yang bicara</span></li>
+    <li><b>5</b><span style="--w:20%">Penutup dan PR</span></li>
+  </ol>
+  <div class="geser" tabindex="0" role="group" aria-label="Slide asli sesi 1, geser ke samping">
+    <img src="kelas-slide-pasangan.webp" width="1280" height="720" alt="Slide sesi 1: salam berpasangan, yang pergi dan yang tinggal mengucapkan kalimat berbeda">
+    <img src="kelas-slide-angka.webp" width="1280" height="720" alt="Slide sesi 1: cara merakit angka puluhan">
+    <img src="kelas-slide-misi.webp" width="1280" height="720" alt="Slide sesi 1: praktik misi sehari di Jepang, A mulai dan B menjawab">
+  </div>
+</section>
+
+<section id="latihan">
+  <div class="dua">
+    <article class="card">
+      <h2>Di antara kelas, kamu latihan di bot</h2>
+      <p>Delapan sesi berarti 12 jam bersama sensei. Itu untuk mengerti dan bicara. Hafalannya kamu kerjakan sedikit tiap hari di bot Kotabi, server yang sama dengan kelasnya.</p>
+      <ul class="titik">
+        <li>Kuis dan hafalan untuk unit yang baru dibahas</li>
+        <li>Kamus lengkap berbahasa Indonesia dengan contoh kalimat</li>
+        <li>Channel kelas untuk PR dan jam tanya mingguan</li>
+        <li>Membership Companion sudah termasuk selama kelas berjalan</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>Yang mengajar</h2>
+      <p>Satu sensei dari sesi pertama sampai terakhir. Di Kotabi ia memakai nama panggung dan tidak menampilkan wajah. Yang bisa kamu nilai adalah pengalamannya dan cara mengajarnya.</p>
+      <ul class="titik">
+        <li>Mulai dari nol, lalu lulus JLPT N2 di ujian JLPT pertamanya, kurang dari setahun kemudian</li>
+        <li>1 tahun 3 bulan di sekolah bahasa Jepang di Jepang</li>
+        <li>Sekitar 2 tahun bekerja di lembaga pendukung pekerja SSW di Jepang</li>
+        <li>Materi kelas ditulis sendiri</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="daftar">
+  <div class="kepala">
+    <h2>Cara daftar</h2>
+    <p class="muted">Biaya, jadwal terbaru, dan tombol daftarnya ada di channel #class-info di Discord. Melihat-lihat dan masuk antrean tidak dipungut biaya.</p>
+  </div>
+  <div class="dua">
+    <article class="card sorot">
+      <ol class="langkah">
+        <li><b>Gabung ke server</b> dan ikuti tur singkatnya. Sesudah itu semua channel terbuka.</li>
+        <li><b>Buka #class-info</b>, lalu masuk antrean dan isi waktu luangmu.</li>
+        <li><b>Tunggu DM.</b> Kamu dikabari begitu pendaftaran dibuka.</li>
+        <li><b>Bayar</b> lewat QRIS yang ditampilkan bot. Bayarnya per bagian, tanpa biaya daftar.</li>
+        <li><b>Lulus tes kana</b> di bot sebelum kelas mulai. Latihannya gratis.</li>
+      </ol>
+      <div><a class="btn btn-main" href="https://discord.gg/cxHhQbK275">Gabung ke server</a></div>
+    </article>
+    <article class="card">
+      <h3>Uangmu kembali penuh kalau</h3>
+      <ul class="titik">
+        <li>kamu merasa tidak cocok sesudah sesi pertamamu (ajukan paling lambat 24 jam sesudahnya)</li>
+        <li>yang membayar kurang dari 3 orang, jadi kelasnya tidak jalan</li>
+        <li>kamu belum lulus tes kana sebelum kelas mulai dan tidak mau pindah angkatan</li>
+      </ul>
+      <p class="muted">Aturan lengkapnya ada di <a href="./#ketentuan">Ketentuan</a>.</p>
+      <h3>Mau menilai dulu?</h3>
+      <p>Ada kelas terbuka gratis, 45 menit di Discord. Boleh belum bisa hiragana, dan kamu bisa menjawab lewat chat. Jadwalnya diumumkan di #class-info.</p>
+    </article>
+  </div>
+</section>
+
+<section id="cocok">
+  <div class="dua">
+    <article class="card">
+      <h3>Cocok untuk kamu yang</h3>
+      <ul class="titik">
+        <li>mulai dari nol dan ingin urut</li>
+        <li>menyiapkan JLPT N5 atau JFT-Basic</li>
+        <li>sudah di Jepang tetapi belum berani bicara</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Belum cocok kalau kamu</h3>
+      <ul class="titik">
+        <li>mencari rekaman untuk ditonton kapan saja, karena kelas tidak direkam</li>
+        <li>mencari penyalur kerja ke Jepang, karena Kotabi bukan LPK</li>
+        <li>tidak sempat latihan di luar jam kelas</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="tanya">
+  <div class="kepala"><h2>Tanya jawab</h2></div>
+  <div class="faq">
+    <details><summary>Benar-benar nol, bisa ikut?</summary><p>Bisa. Sebelum sesi 1 kamu perlu lulus tes kana (hiragana dan katakana) di bot. Latihannya gratis dan bisa dimulai sekarang.</p></details>
+    <details><summary>Harus bicara di depan orang?</summary><p>Ya, tetapi bertahap: bersama-sama dulu, lalu berpasangan. Namamu hanya dipanggil untuk hal yang sudah dilatih bersama. Kamera tidak perlu menyala.</p></details>
+    <details><summary>Kalau absen?</summary><p>Ada catatan sesi di channel kelas dan jam tanya mingguan. Sesi yang terlewat tidak diganti.</p></details>
+    <details><summary>Dapat sertifikat?</summary><p>Tidak ada sertifikat resmi. Sertifikat JLPT dan JFT-Basic hanya diterbitkan penyelenggara ujiannya. Kelas ini membantumu menyiapkan ujian itu, dan kami tidak menjamin kelulusan.</p></details>
+    <details><summary>Umur berapa yang boleh ikut?</summary><p>Minimal 16 tahun. Di bawah 18 tahun, dengan izin orang tua atau wali.</p></details>
+    <details><summary>Sesudah N5?</summary><p>Ada N4 dengan susunan yang sama, tiga bagian. Dibuka sesudah ada murid yang menyelesaikan N5.</p></details>
+  </div>
+</section>
+
+<div class="band">
+  <h2>Mulai dari antrean, tanpa biaya</h2>
+  <p>Gabung ke server, ikuti tur singkatnya, lalu buka #class-info. Isi waktu luangmu, dan kamu dikabari lewat DM begitu pendaftaran dibuka.</p>
+  <a class="btn btn-main" href="https://discord.gg/cxHhQbK275">Gabung lewat Discord</a>
+</div>
+
+<footer>
+  <p>Kotabi bukan LPK, tidak menyalurkan kerja, dan bukan penerbit sertifikat resmi JLPT/JFT.</p>
+  <p><a href="./">Tentang Kotabi</a> · <a href="./#ketentuan">Ketentuan</a> · <a href="./#privasi">Privasi</a></p>
+</footer>
+</div>
+<script>
+/* ?dari=<platform>: tombol "Gabung" memakai link undangan platform itu, sama dengan halaman utama. */
+(function () {
+  var UNDANGAN = { ig: "kvgwzvt7PR", tiktok: "hrfbNYqnsG", yt: "nBaEnEjR3r", threads: "QAjAM4QBj9",
+                   fb: "yCAxjQBV2z", x: "BqsnuC6n48" };
+  var dari = new URLSearchParams(window.location.search).get("dari");
+  var kode = dari && Object.prototype.hasOwnProperty.call(UNDANGAN, dari) ? UNDANGAN[dari] : null;
+  if (!kode) return;
+  document.querySelectorAll('a[href^="https://discord.gg/"]').forEach(function (a) {
+    a.href = "https://discord.gg/" + kode;
+  });
+  document.querySelectorAll('a[href^="./"]').forEach(function (a) {
+    a.href = a.getAttribute("href").replace("./", "./?dari=" + dari);
+  });
+})();
+</script>
+</body>
+</html>

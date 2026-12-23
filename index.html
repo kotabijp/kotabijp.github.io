@@ -235,7 +235,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
       <a class="btn btn-ghost" href="#mulai">Cara mulai</a>
     </div>
     <p class="muted" style="font-size:.95rem">Gratis sampai N5. Tanpa kartu kredit.</p>
-    <a class="pita" href="#baru"><b>BARU</b> Arti kosakata Pengenalan &amp; N5 kini gratis</a>
+    <a class="pita" href="kelas.html"><b>BARU</b> Kelas live dari nol</a>
   </div>
 
   <figure class="card bedah" style="margin:0" aria-label="Contoh fitur Bedah">
@@ -385,7 +385,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
         <li>Ekspor riwayat <code>/log</code> dan role warna sendiri (role warna khusus member berbayar, bukan trial)</li>
       </ul>
       <p class="muted" style="font-size:.95rem">Harga terbaru: tombol <strong>Lihat paket</strong> di #membership. Mau coba dulu? Ada <strong>Coba gratis 5 hari</strong>: fitur member terbuka 5 hari gratis (klip anime 5 per hari), sekali per 180 hari. Syaratnya akun Discord minimal 3 hari dan sudah mulai belajar, misalnya lulus 1 unit di 📘 Silabus.</p>
-      <p class="muted" style="font-size:.95rem">Ada juga kelas live bersama sensei di voice Discord, boleh mulai dari nol. Jadwal, biaya, dan pendaftarannya ada di channel #class-info.</p>
+      <p class="muted" style="font-size:.95rem">Ada juga kelas live bersama sensei di voice Discord, boleh mulai dari nol. <a href="kelas.html">Lihat isi kelasnya</a>. Jadwal, biaya, dan pendaftarannya ada di channel #class-info.</p>
     </div>
   </div>
 </section>
@@ -934,6 +934,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   document.querySelectorAll('a[href^="https://discord.gg/"]').forEach(function (a) {
     a.href = "https://discord.gg/" + kode;
   });
+  document.querySelectorAll('a[href="kelas.html"]').forEach(function (a) { a.href = "kelas.html?dari=" + dari; });
 })();
 </script>
 <script>
