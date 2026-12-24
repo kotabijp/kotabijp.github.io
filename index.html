@@ -960,8 +960,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 /* Link bio tiap platform menuju web dengan ?dari=…; tombol "Gabung" memakai link undangan platform itu,
    supaya jumlah anggota per platform tetap terlihat di Discord. Tanpa ?dari=: link web bawaan. */
 (function () {
-  /* tiktok dan yt sementara memakai link web: link lamanya mati bersama channel asalnya (dicek 24 Des 2026). */
-  var UNDANGAN = { ig: "kvgwzvt7PR", tiktok: "cxHhQbK275", yt: "cxHhQbK275", threads: "QAjAM4QBj9",
+  var UNDANGAN = { ig: "kvgwzvt7PR", tiktok: "CZkwrBkhVW", yt: "cpPGZEJsv3", threads: "QAjAM4QBj9",
                    fb: "yCAxjQBV2z", x: "BqsnuC6n48" };
   var dari = new URLSearchParams(window.location.search).get("dari");
   var kode = dari && Object.prototype.hasOwnProperty.call(UNDANGAN, dari) ? UNDANGAN[dari] : null;
