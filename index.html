@@ -544,7 +544,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <div class="section-head">
     <span class="label" style="justify-self:start">Privasi</span>
     <h2>Data apa yang disimpan Kotabi</h2>
-    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 26 Desember 2026</p>
+    <p class="muted">Untuk bot Kotabi di server Discord Kotabi · versi 27 Desember 2026</p>
   </div>
   <div class="singkat" id="privasi-singkat">
     <h3>Singkatnya</h3>
@@ -819,7 +819,8 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <summary><span>Saran &amp; laporan<small>Kirim ke staff, laporan kesalahan ⚠️</small></span></summary>
   <ul class="data">
     <li><b>Laporan kesalahan</b> lewat tombol ⚠️ (kamus, contoh kalimat, soal kuis): entri yang dilaporkan, isi laporan, dan usulanmu.
-      <dl><dt>Untuk</dt><dd>supaya staff bisa memperbaikinya dan mengabarimu hasilnya</dd></dl></li>
+      <dl><dt>Untuk</dt><dd>supaya kesalahannya bisa diperbaiki, lalu staff atau bot mengabarimu hasilnya lewat DM</dd>
+      <dt>Melihat</dt><dd>staff dan Court Scribe, di channel laporan staff. Selama belum ditangani, entri, isi, dan usulanmu juga tampil di catatan pengecekan Kotabi di GitHub (repo privat) dan dibaca dengan bantuan AI (Claude) untuk memperbaikinya, tanpa nama dan ID-mu. Tautan, email, nomor panjang, dan nama akun yang kamu tulis di situ disamarkan</dd></dl></li>
     <li><b>Saran lewat Kirim ke staff</b>: isi, topik, ID Discord-mu, pilihanmu soal nama dan kabar, status saranmu, dan catatan staff.
       <dl><dt>Untuk</dt><dd>supaya staff bisa menindaklanjuti dan bot bisa mengabarimu</dd>
       <dt>Disimpan</dt><dd>saran beserta thread-nya dihapus 12 bulan setelah saranmu ditutup (Selesai atau Tidak dikerjakan), atau 12 bulan setelah dikirim kalau belum ditutup</dd>
@@ -892,12 +893,17 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 </details>
 
 <details>
-  <summary><span>Layanan lain yang terlibat<small>Discord, bot kuis lain, pencarian judul, poll, Cloudflare R2, statistik halaman web</small></span></summary>
+  <summary><span>Layanan lain yang terlibat<small>Discord, bot kuis lain, pencarian judul, poll, pratinjau link, GitHub, Cloudflare R2, statistik halaman web</small></span></summary>
   <ul class="data">
     <li><b>Discord</b>, tempat Kotabi berjalan.</li>
     <li><b>Bot kuis lain</b> yang juga ada di server, untuk sebagian latihan. Laporan hasil kuis lewat bot itu tersimpan di situs penyedianya.</li>
     <li><b>Pencarian judul</b> saat <code>/log</code> (AniList, VNDB, TMDB). Yang dikirim hanya kata yang kamu ketik.</li>
     <li><b>Poll Discord</b> untuk pertanyaan di #announcements: pilihanmu bisa dilihat warga lain, dan bot Kotabi tidak menyimpannya.</li>
+    <li><b>Layanan pratinjau link sosial media</b> (misalnya fxtwitter.com), hanya kalau fiturnya dinyalakan di server: alamat postingan X, Facebook, Instagram, TikTok, Threads, atau Bluesky yang kamu kirim di channel obrolan, tanpa nama atau ID Discord-mu.
+      <dl><dt>Untuk</dt><dd>menampilkan isi postingannya di balasan Kotabi. Untuk X dan Bluesky, bot mengecek dulu apakah postingannya bertanda dewasa</dd>
+      <dt>Disimpan</dt><dd>hanya berapa kali tiap layanan berhasil atau gagal. Link dan pesanmu cuma diingat sementara di memori bot</dd></dl></li>
+    <li><b>Tidak mau ada pratinjau link?</b> Tulis link-nya di antara &lt; dan &gt;, atau hapus pesanmu: balasannya ikut terhapus kalau pesannya belum lewat 7 hari dan fiturnya masih menyala.</li>
+    <li><b>GitHub</b> (repo privat) dan <b>Claude</b> (AI): dipakai untuk memperbaiki Kotabi, termasuk laporan kesalahan dan bug yang dilaporkan atau dialami warga, tanpa nama dan ID.</li>
     <li><b>Cloudflare R2</b>: tempat cadangan database terenkripsi (lihat Cadangan &amp; menghapus data).</li>
     <li><b>Cloudflare Web Analytics</b>: menghitung kunjungan ke halaman web ini, bukan ke bot. Yang dilihat pemilik Kotabi hanya angka gabungan: jumlah kunjungan, halaman yang dibuka, situs asal, negara, jenis perangkat dan browser, dan kecepatan muat. Kunjunganmu tidak dihubungkan dengan akun Discord-mu, dan menurut Cloudflare data pribadi pengunjung tidak dikumpulkan.</li>
   </ul>
