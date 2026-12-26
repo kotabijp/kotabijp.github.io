@@ -140,6 +140,10 @@ ul.titik li::before { content: ""; position: absolute; left: 0; top: .55em; widt
 @media (min-width: 760px) { .paket { grid-template-columns: 1fr 1fr; } }
 .paket .card { display: grid; gap: 14px; align-content: start; }
 .paket .member { box-shadow: 8px 8px 0 var(--yel); }
+.harga { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 2px dashed var(--line); }
+.harga strong { font-size: 2rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.harga strong small { font-size: 1rem; font-weight: 700; color: var(--muted); }
+.harga p { margin: 0; font-size: .95rem; color: var(--muted); }
 
 /* FAQ */
 .faq { display: grid; gap: 12px; max-width: 52rem; }
@@ -364,6 +368,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
   <div class="paket">
     <div class="card">
       <h3>Gratis untuk semua</h3>
+      <div class="harga"><strong>Rp0</strong><p>Tanpa batas waktu</p></div>
       <ul class="titik">
         <li>Silabus Pengenalan dan N5 lengkap, termasuk arti kosakata, plus 2 unit pertama tiap level N4–N1</li>
         <li>Semua ujian gelar, Commoner sampai Emperor</li>
@@ -375,6 +380,12 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     </div>
     <div class="card member">
       <h3>Member</h3>
+      <!-- Harga diisi otomatis dari bot saat terbit (data-fakta); jangan ditulis tangan. Slot Patron habis: hapus baris Patron. -->
+      <div class="harga">
+        <strong><span data-fakta="harga-companion">Rp35.000</span> <small>/ bulan</small></strong>
+        <p>6 bulan <span data-fakta="harga-companion-setengah-tahun">Rp175.000</span> · 1 tahun <span data-fakta="harga-companion-setahun">Rp350.000</span></p>
+        <p>Patron: <span data-fakta="harga-patron">Rp299.000</span> sekali bayar, seumur hidup selama Kotabi beroperasi (<span data-fakta="slot-patron">30</span> slot)</p>
+      </div>
       <ul class="titik">
         <li>Silabus N4 sampai N1 lengkap, termasuk kuis unit dan Hafalkan</li>
         <li>Kamus tanpa batas: arti di daftar, cari lewat arti Indonesia</li>
@@ -386,7 +397,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
         <li>Member Area: lounge, deck-requests, immersion-race</li>
         <li>Ekspor riwayat <code>/log</code> dan role warna sendiri (role warna khusus member berbayar, bukan trial)</li>
       </ul>
-      <p class="muted" style="font-size:.95rem">Harga terbaru: tombol <strong>Lihat paket</strong> di #membership. Mau coba dulu? Ada <strong>Coba gratis 5 hari</strong>: fitur member terbuka 5 hari gratis (klip anime 5 per hari), sekali per 180 hari. Syaratnya akun Discord minimal 3 hari dan sudah mulai belajar, misalnya lulus 1 unit di 📘 Silabus.</p>
+      <p class="muted" style="font-size:.95rem">Daftar lewat tombol <strong>Lihat paket</strong> di #membership. Mau coba dulu? Ada <strong>Coba gratis 5 hari</strong>: fitur member terbuka 5 hari gratis (klip anime 5 per hari), sekali per 180 hari. Syaratnya akun Discord minimal 3 hari dan sudah mulai belajar, misalnya lulus 1 unit di 📘 Silabus.</p>
       <p class="muted" style="font-size:.95rem">Ada juga kelas live bersama sensei di voice Discord, boleh mulai dari nol. <a href="kelas.html">Lihat isi kelasnya</a>. Jadwal, biaya, dan pendaftarannya ada di channel #class-info.</p>
     </div>
   </div>
