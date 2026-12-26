@@ -200,6 +200,8 @@ ul.data .kecil-titik { margin-top: 8px; gap: 4px; font-size: .92rem; }
 .band code { background: transparent; border-color: var(--band-muted); color: var(--band-ink); }
 
 footer { padding-block: 40px 56px; font-size: .9rem; color: var(--muted); display: grid; gap: 10px; }
+.dukung { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; margin-top: 24px; }
+.dukung > div { display: grid; gap: 6px; flex: 1 1 320px; }
 footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; color: var(--ink); }
 .mulai-isi { display: grid; gap: 28px; align-items: start; }
 @media (min-width: 900px) { .mulai-isi { grid-template-columns: minmax(0, 360px) 1fr; } .mulai-isi .langkah { grid-template-columns: 1fr; } }
@@ -244,13 +246,13 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <span>“Soalnya waktunya nggak banyak.”</span>
     <div class="chips" aria-label="Kalimat dipotong per kata, partikel, dan pola">
       <span class="chip pola"><b lang="ja">あまり</b><small>pola ①</small></span>
-      <span class="chip"><b lang="ja">時間</b><small>kata</small></span>
-      <span class="chip pola"><b lang="ja">が</b><small>pola</small></span>
+      <span class="chip"><b lang="ja">時間</b><small>benda</small></span>
+      <span class="chip pola"><b lang="ja">が</b><small>partikel</small></span>
       <span class="chip pola"><b lang="ja">ない</b><small>pola ①</small></span>
-      <span class="chip pola"><b lang="ja">から</b><small>pola</small></span>
+      <span class="chip pola"><b lang="ja">から</b><small>partikel</small></span>
       <span class="chip partikel"><b lang="ja">な</b><small>partikel</small></span>
     </div>
-    <figcaption class="ket">🔍 <strong>Bedah</strong>: kalimat contoh dipotong per kata, partikel, dan pola grammar (di sini <span lang="ja">あまり〜ない</span>), lalu bisa dibuka di kamus.</figcaption>
+    <figcaption class="ket"><strong>①</strong> = satu pola yang terpisah: <span lang="ja">あまり〜ない</span>, “nggak begitu”.<br>🔍 <strong>Bedah</strong>: kalimat contoh dipotong per bagian. Yang kuning pola grammar; kata dan polanya bisa dibuka di kamus.</figcaption>
   </figure>
 </div>
 
@@ -935,8 +937,15 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
 <section>
   <div class="band">
     <h2>Siap mulai?</h2>
-    <p>Gabung server Kotabi, tekan <strong>🧭 Mulai di sini</strong>, dan mulai dari nol. Gratis sampai N5.</p>
+    <p>Gabung server Kotabi, ikuti <strong>Kotabi Gate</strong>, dan mulai dari nol. Gratis sampai N5.</p>
     <a class="btn btn-main" href="https://discord.gg/cxHhQbK275">Gabung gratis di Discord</a>
+  </div>
+  <div class="card dukung" id="dukung">
+    <div>
+      <h3>Suka Kotabi? Bantu biar terus jalan.</h3>
+      <p class="muted">Dukunganmu dipakai untuk biaya server dan pengembangan kamus, kuis, dan silabus. Sukarela, bukan pembelian Member.</p>
+    </div>
+    <a class="btn btn-ghost" href="https://trakteer.id/kotabijp" rel="noopener">Dukung lewat Trakteer</a>
   </div>
 </section>
 </main>
@@ -951,7 +960,7 @@ footer .sosmed { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; co
     <a href="https://x.com/kotabijp">X</a>
   </div>
   <p>Kotabi tidak berafiliasi dengan studio atau pemegang hak anime mana pun. Kutipan dialog dipakai sebatas untuk belajar, selalu dengan judul dan episode sumbernya.</p>
-  <p><a href="#ketentuan">Ketentuan Membership</a> · <a href="#privasi">Privasi</a></p>
+  <p><a href="#ketentuan">Ketentuan Membership</a> · <a href="#privasi">Privasi</a> · <a href="#dukung">Dukung Kotabi</a></p>
   <p>© 2026 Kotabi.</p>
 </footer>
 
