@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://kotabijp.com/">
+<script>
+/* Dibuka di alamat lain (alamat lama di GitHub, atau salinan halaman ini): orangnya diantar ke kotabijp.com bersama ?dari= dan #bagian-nya, hanya
+   kalau kotabijp.com memang menjawab: satu gambarnya dimuat dulu. Di alamat lama isinya tetap ada untuk waktu kotabijp.com mati dan untuk pemeriksa
+   Meta, TikTok, dan Google, yang membaca Privasi dan Ketentuan di sana tanpa menjalankan skrip. Yang dibiarkan: komputer sendiri dan penerjemah Google. */
+if (!/(^|\.)kotabijp\.com$|^localhost$|^127\.|\.translate\.goog$/.test(location.hostname || "localhost")) {
+  var ada = new Image();
+  ada.onload = function () { location.replace("https://kotabijp.com/tentang" + location.search + location.hash); };
+  ada.src = "https://kotabijp.com/favicon-32.png?" + Date.now();
+}
+</script>
+<title>Kotabi · Belajar bahasa Jepang dari anime</title>
+<meta name="description" content="Belajar bahasa Jepang dari kalimat asli di anime, dengan penjelasan berbahasa Indonesia. Isinya untuk warga server Discord Kotabi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kotabi · Belajar bahasa Jepang dari anime">
+<meta property="og:description" content="Dari kalimat asli di anime, dengan penjelasan berbahasa Indonesia. Isinya untuk warga server Discord Kotabi.">
+<meta property="og:image" content="https://kotabijp.com/og.png">
+<meta property="og:url" content="https://kotabijp.com/">
+<meta name="theme-color" content="#F5F2E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161517" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #F5F2E6; --card: #FFFEFA; --soft: #E9E3D2; --line: #E3DECD; --ink: #222122; --muted: #625F59;
+  --yel: #FFDA56; --stabilo: #FFDA56;
+  --u1: 13px; --u2: 15px; --u3: 17px; --u4: 20px; --u5: 28px; --u6: 38px; --std: cubic-bezier(.2, 0, 0, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161517; --card: #222124; --soft: #2F2D32; --line: #37343B; --ink: #F4F1E6; --muted: #A8A49B;
+    --stabilo: transparent;
+    color-scheme: dark;
+  }
+}
+@media (min-width: 800px) { :root { --u2: 16px; --u3: 18px; --u4: 22px; --u5: 38px; --u6: 58px; } }
+/* Warna, lengkung sudut, tombol, dan kartu soalnya sama dengan aplikasinya (konten_web/src/dasar.html, discord_web/src/gaya.css).
+   Kuning hanya untuk tombol utama dan stabilo. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; overflow-x: clip; overflow-anchor: none; -webkit-font-smoothing: antialiased;
+  font: 500 var(--u3)/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.jp, [lang=ja] { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; word-break: keep-all; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; margin: 0; font-weight: 800; }
+h1 { font-size: var(--u6); line-height: 1.1; letter-spacing: -0.022em; }
+h2 { font-size: var(--u5); line-height: 1.16; letter-spacing: -0.02em; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; text-wrap: pretty; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: var(--soft); border-radius: 6px; padding: .12em .4em; }
+.muted { color: var(--muted); }
+.kcl { color: var(--muted); font-size: var(--u1); line-height: 1.5; }
+section { padding-block: 40px; }
+.section-head { display: grid; gap: 10px; margin-bottom: 24px; max-width: 46rem; }
+
+@media (min-width: 760px) { section { padding-block: 56px; }  }
+
+/* tombol */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 24px; border: 0; border-radius: 99px;
+  font: inherit; font-size: 16px; font-weight: 800; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; transition: transform .15s; }
+.btn:active { transform: scale(.97); }
+.btn-main { background: var(--yel); color: #222122; }
+.btn-ghost { background: var(--soft); color: var(--ink); }
+:is(a, button, summary):focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; }
+
+/* kepala: logo dan Masuk */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+.logo { display: block; line-height: 0; }
+.logo svg { height: 34px; width: auto; aspect-ratio: 1290/361; overflow: visible; color: var(--ink); }
+.logo .stb { fill: var(--stabilo); }
+@media (prefers-color-scheme: dark) { .logo svg { color: var(--yel); } }
+.msk { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 99px; background: var(--soft); font-weight: 800; font-size: 16px; text-decoration: none; }
+
+/* pembuka: sama dengan halaman masuk aplikasinya (.dpnh di discord_web/src/gaya.css), polos, lima soalnya langsung di bawah */
+.dpn { display: grid; gap: 30px; padding-block: 24px 40px; }
+.dpn > * { min-width: 0; }
+.dpk { display: grid; gap: 14px; align-content: center; justify-items: start; }
+.dpk h1 { font-size: clamp(33px, 6.4vw, 54px); letter-spacing: -.02em; }
+h1 em { font-style: normal; background: linear-gradient(transparent 60%, var(--stabilo) 60% 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (prefers-color-scheme: dark) { h1 em { color: var(--yel); } }
+.dps { color: var(--muted); line-height: 1.5; max-width: 34em; }
+.dpt { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.dpk .kcl { line-height: 1.5; font-size: var(--u2); }
+.dpk .kcl b { color: var(--ink); font-weight: 700; }
+.dpi { display: grid; gap: 22px; padding-block: 8px 32px; }
+.dpi h2 { font-size: var(--u4); line-height: 1.25; letter-spacing: 0; }
+.dpi p { color: var(--muted); line-height: 1.5; margin-top: 4px; }
+
+/* soal contoh: panel dan kertasnya sama dengan kuis di aplikasi, gelap di kedua tema */
+.soal { background: #1B1A1C; color: #FEFDF2; color-scheme: dark; border-radius: 28px; padding: 18px clamp(14px, 3vw, 22px) 20px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+@media (prefers-color-scheme: dark) { .soal { background: #1F1E21; } }
+.soal .maju { display: flex; gap: 3px; }
+.soal .maju i { flex: 1; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .14); }
+.soal .maju .kini { background: #FEFDF2; }
+.soal .maju .ya { background: #7FCB66; }
+.soal .maju .no { background: #FF8A7E; }
+.kertas { flex: 1 0 auto; min-height: 210px; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 16px 16px 20px; border-radius: 24px; text-align: center; color: #222122; color-scheme: light;
+  background: linear-gradient(#EDEBDD 1px, transparent 1px) 0 0/28px 28px, linear-gradient(90deg, #EDEBDD 1px, transparent 1px) 0 0/28px 28px, #FEFDF2; }
+.kertas > * { max-width: 100%; }
+.kertas .tanya { color: #68655F; font-size: 15px; font-weight: 600; line-height: 1.7; text-wrap: balance; }
+.kertas .besar { font: 700 40px/1.6 "Noto Sans JP", "Hiragino Sans", sans-serif; overflow-wrap: anywhere; word-break: auto-phrase; }
+.kertas .besar.pjg { font-size: 27px; }
+.kertas .besar.bsrr { font-size: 52px; }
+.kertas .arti { color: #4A4848; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+ruby { ruby-align: center; }
+rt { font-size: .52em; font-weight: 500; line-height: 1.25; }
+.pilih { display: grid; gap: 10px; }
+.pilih.dd { grid-template-columns: 1fr 1fr; }
+.pilih button { position: relative; min-height: 60px; padding: 8px 52px; border: 0; border-radius: 20px; background: #343236; color: inherit; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; cursor: pointer; transition: background .15s, color .15s, transform .15s; }
+.pilih.dd button { padding-inline: 38px 12px; white-space: nowrap; }
+.pilih.dd button { font-size: 20px; }
+.pilih button:active { transform: scale(.98); }
+.pilih button i { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 800 14px/1 "Plus Jakarta Sans", sans-serif; background: rgba(255, 255, 255, .12); }
+.pilih.dd button i { left: 8px; width: 24px; height: 24px; font-size: 13px; }
+.pilih [aria-disabled] { cursor: default; }
+.pilih .ya { background: #29452C; color: #C9F5B8; }
+.pilih .ya i { background: #7FCB66; color: #14250F; }
+.pilih .no { background: #55302F; color: #FFD3CE; }
+.pilih .no i { background: #FF8A7E; color: #3B0F0A; }
+.pilih .rd { opacity: .62; }
+.soal .kaki { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; min-height: 54px; }
+.soal .kaki p { font-size: 17px; font-weight: 800; }
+.soal .kaki p.awal { font-size: 14.5px; color: #B4B0A6; }
+.soal .kaki p.no { color: #FFA9A0; }
+.soal .kaki p.ya { color: #A8E58F; }
+.soal .hasil { flex: 1; display: grid; gap: 14px; align-content: center; justify-items: center; text-align: center; padding: 26px 8px; }
+.soal .hasil b { font-size: 40px; line-height: 1.1; font-weight: 800; }
+.soal .hasil p { color: #B4B0A6; line-height: 1.5; max-width: 30em; text-wrap: balance; }
+.soal .hasil .btn { min-width: min(100%, 260px); }
+.soal .btn-ghost { background: #343236; color: #FEFDF2; }
+.bunyi { display: block; margin: 6px 0 0 auto; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--u1); font-weight: 700; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .soal .masuk { animation: masuk .28s cubic-bezier(.2, 0, 0, 1); }
+  .pilih .ya { animation: pas .3s cubic-bezier(.2, 0, 0, 1); }
+  .pilih .no { animation: goyang .3s; }
+}
+@keyframes masuk { from { opacity: 0; transform: translateX(12px); } }
+@keyframes pas { 40% { transform: scale(1.025); } }
+@keyframes goyang { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+
+.catatan { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+ul.titik { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+ul.titik li { position: relative; padding-left: 18px; line-height: 1.5; text-wrap: pretty; }
+ul.titik li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+
+/* langkah */
+.langkah { counter-reset: l; display: grid; }
+.langkah > div { counter-increment: l; position: relative; display: grid; gap: 4px; padding: 20px 0 20px 56px; border-top: 1px solid var(--line); }
+.langkah > div:first-child { border-top: 0; padding-top: 4px; }
+.langkah > div::before { content: counter(l); position: absolute; left: 0; top: 20px; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--soft); display: grid; place-items: center; font-weight: 800; }
+.langkah > div:first-child::before { top: 2px; }
+
+/* tanya jawab, Ketentuan, dan Privasi terlipat: isi section tidak diubah, hanya dibungkus */
+.faq { max-width: 52rem; }
+details { border-top: 1px solid var(--line); }
+.faq > details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 700; line-height: 1.4; min-height: 60px; padding-block: 12px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--muted); border-width: 0 2.4px 2.4px 0; border-radius: 1px; rotate: 45deg; translate: 0 -3px; transition: rotate .2s, translate .2s; }
+details[open] > summary::after { rotate: 225deg; translate: 0 3px; }
+details > div { padding-bottom: 20px; display: grid; gap: 10px; }
+.lipat > summary { font-size: 1.1rem; font-weight: 800; min-height: 68px; }
+.lipat > section { padding-block: 8px 32px; }
+.lipat + .lipat:last-of-type { border-bottom: 1px solid var(--line); }
+.lipat .section-head :is(h2, .label) { display: none; }
+
+/* Di sini hanya versi pendeknya. Rinciannya dibaca sesudah masuk, jadi jangan ditulis di halaman ini. */
+.singkat { background: var(--card); border-radius: 22px; padding: 22px 22px 24px; max-width: 52rem; }
+.singkat ul.titik { gap: 12px; }
+.rinci { margin-top: 18px; max-width: 52rem; }
+#privasi-sosial > p + p { margin-top: 12px; }
+:is(#privasi, #privasi-sosial) .kecil { display: block; color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+/* ketentuan */
+.ketentuan { columns: 2 320px; column-gap: 48px; }
+.ketentuan h3 { break-after: avoid; margin: 20px 0 8px; font-size: 1.05rem; }
+.ketentuan h3:first-of-type { margin-top: 10px; }
+.ketentuan ul, .ketentuan ol { margin: 0; padding-left: 1.3em; break-inside: avoid; }
+.ketentuan ol { padding-left: 2.6em; }
+.ketentuan li { margin-bottom: 6px; }
+.ketentuan li small, .ketentuan .kecil { display: block; color: var(--muted); font-size: 14px; }
+.ketentuan p { margin-top: 14px; break-inside: avoid; }
+
+/* dukung dan penutup: malam, tautannya ikut di sana */
+.dukung { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; padding: 24px 0 0; }
+.dukung > div { display: grid; gap: 4px; flex: 1 1 320px; }
+
+footer { padding-block: 20px calc(40px + env(safe-area-inset-bottom, 0px)); font-size: 15px; color: var(--muted); display: grid; gap: 12px; }
+footer .sosmed { display: flex; gap: 0 22px; flex-wrap: wrap; font-weight: 700; color: var(--ink); }
+footer a { text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .bwh { display: flex; flex-wrap: wrap; gap: 0 20px; }
+footer :is(.sosmed, .bwh) a { display: inline-block; padding-block: 10px; }
+
+@media (min-width: 900px) {
+  .dpn { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; padding-block: 48px 64px; }
+  .dpi { grid-template-columns: repeat(3, 1fr); gap: 36px; padding-block: 8px 48px; }
+  .hp { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print { .lipat > summary::after { content: none; } .soal, .bunyi { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<header class="wrap nav">
+  <a class="logo" href="#" aria-label="Kotabi"><svg viewBox="160 150 1290 361" aria-hidden="true" fill="currentColor"><rect x="160" y="339.9" width="1289.6" height="161.3" class="stb"/><path d="M222 462.8V160H282V354L259.6 346.8L356 244.4H430L350.8 332.4L429.6 462.8H361.6L295.6 352L330.4 343.2L263.6 416L282 381.2V462.8ZM552.8 467.6Q520.4 467.6 493.8 452.8Q467.2 438 451.4 412.2Q435.6 386.4 435.6 353.6Q435.6 320.4 451.4 294.8Q467.2 269.2 493.8 254.4Q520.4 239.6 552.8 239.6Q585.2 239.6 611.6 254.4Q638 269.2 653.8 294.8Q669.6 320.4 669.6 353.6Q669.6 386.4 653.8 412.2Q638 438 611.6 452.8Q585.2 467.6 552.8 467.6ZM552.8 413.6Q569.2 413.6 581.4 406Q593.6 398.4 600.6 384.8Q607.6 371.2 607.6 353.6Q607.6 336 600.6 322.6Q593.6 309.2 581.4 301.4Q569.2 293.6 552.8 293.6Q536.4 293.6 524 301.4Q511.6 309.2 504.6 322.6Q497.6 336 497.6 353.6Q497.6 371.2 504.6 384.8Q511.6 398.4 524 406Q536.4 413.6 552.8 413.6ZM798 465.2Q758.4 465.2 736.6 443.8Q714.8 422.4 714.8 384V296.4H678V244.4H680Q696.8 244.4 705.8 236Q714.8 227.6 714.8 210.8V194.8H774.8V244.4H826V296.4H774.8V380Q774.8 391.2 778.8 398.6Q782.8 406 791.2 409.6Q799.6 413.2 812 413.2Q814.8 413.2 818.4 412.8Q822 412.4 826 412V462.8Q820 463.6 812.4 464.4Q804.8 465.2 798 465.2ZM916.8 467.6Q893.2 467.6 876 460Q858.8 452.4 849.6 438.2Q840.4 424 840.4 404.4Q840.4 386 848.8 371.8Q857.2 357.6 874.6 348Q892 338.4 918 334.4L984.8 323.6V367.6L928.8 377.6Q916 380 909.2 385.8Q902.4 391.6 902.4 402.4Q902.4 412.4 910 418Q917.6 423.6 928.8 423.6Q943.6 423.6 954.8 417.2Q966 410.8 972.2 399.8Q978.4 388.8 978.4 375.6V318.8Q978.4 306.4 968.6 298Q958.8 289.6 942 289.6Q926 289.6 913.8 298.4Q901.6 307.2 896 321.6L848 298.8Q854.4 280.4 868.4 267.2Q882.4 254 902 246.8Q921.6 239.6 944.8 239.6Q972.4 239.6 993.6 249.6Q1014.8 259.6 1026.6 277.4Q1038.4 295.2 1038.4 318.8V462.8H982.4V427.6L996 425.2Q986.4 439.6 974.8 449Q963.2 458.4 948.8 463Q934.4 467.6 916.8 467.6ZM1192.8 467.6Q1170.4 467.6 1151.4 459.4Q1132.4 451.2 1120.8 435.2L1126.4 422.8V462.8H1070.4V160H1130.4V286L1121.2 274Q1132 257.6 1150.6 248.6Q1169.2 239.6 1193.2 239.6Q1224.4 239.6 1249.6 254.8Q1274.8 270 1289.6 295.8Q1304.4 321.6 1304.4 353.6Q1304.4 385.2 1289.8 411.2Q1275.2 437.2 1250 452.4Q1224.8 467.6 1192.8 467.6ZM1185.6 413.6Q1202.4 413.6 1215.2 406Q1228 398.4 1235.2 384.8Q1242.4 371.2 1242.4 353.6Q1242.4 336 1235.2 322.6Q1228 309.2 1215.2 301.4Q1202.4 293.6 1185.6 293.6Q1169.6 293.6 1157 301.2Q1144.4 308.8 1137.4 322.4Q1130.4 336 1130.4 353.6Q1130.4 371.2 1137.4 384.8Q1144.4 398.4 1157 406Q1169.6 413.6 1185.6 413.6ZM1327.6 462.8V244.4H1387.6V462.8ZM1327.6 224.8V164.8H1387.6V224.8Z" fill="currentColor"/></svg></a>
+  <a class="msk" href="/masuk" data-masuk>Masuk</a>
+</header>
+<section class="wrap dpn" id="buka">
+  <div class="dpk">
+    <h1>Belajar bahasa Jepang dari <em>anime yang kamu tonton</em></h1>
+    <p class="dps">Kamus berbahasa Indonesia, kuis dari N5 sampai N1, dan silabus yang berurutan. Khusus warga server Kotabi.</p>
+    <div class="dpt">
+      <a class="btn btn-main" data-gabung href="https://discord.gg/cxHhQbK275">Gabung gratis di Discord</a>
+      <a class="btn btn-ghost hp" href="#soal">Coba 5 soal dulu</a>
+    </div>
+    <p class="kcl skl" hidden data-sekalian>Sekali tekan, akunmu sekalian masuk server Kotabi. Gratis, dan bisa keluar kapan saja.</p>
+    <p class="kcl">Isinya <b data-angka="kalimat">679 ribu+</b> kalimat dari <b data-angka="judul">85</b> judul anime.<span hidden data-tayang> Video Kotabi sudah ditonton <b></b> kali.</span><span hidden data-main> Sebulan terakhir <b></b> orang main kuis di sini.</span></p>
+  </div>
+  <div>
+  <div class="soal" id="soal" role="group" aria-label="Contoh soal"></div>
+  <button type="button" class="bunyi" id="bunyi" aria-pressed="true">Bunyi: nyala</button>
+  <script type="application/json" id="contoh">[
+  ["Kasir bertanya 袋[ふくろ]はご利用[りよう]ですか (mau pakai kantong?), lalu kamu menjawab begini. Artinya?", "大丈夫[だいじょうぶ]です", ["Iya, minta kantongnya", "Aku baik-baik saja", "Tidak usah pakai kantong", "Kantongnya bagus"], 2, 0, "Di kasir, 大丈夫[だいじょうぶ]です berarti **menolak dengan sopan**. Kalau memang mau kantongnya, bilang お願[ねが]いします."],
+  ["Bagaimana membacanya?", "一人", ["ひとり", "いちにん", "いちじん", "ひとじん"], 0, 1, "Satu orang ひとり, dua orang ふたり. Mulai tiga orang baru teratur: 三人[さんにん], 四人[よにん]."],
+  ["Mana yang mengisi kurungnya?", "電車[でんしゃ]（　）乗[の]ります", ["を", "で", "と", "に"], 3, 1, "Bahasa Indonesianya “naik kereta” tanpa kata depan, tapi 乗[の]る selalu memakai **に** untuk kendaraan yang dinaiki."],
+  ["Temanmu tiba-tiba bilang begini. Dia mau apa?", "ちょっと相談[そうだん]があるんだけど", ["Mengajakmu berdebat", "Minta pendapatmu soal masalahnya", "Meminjam uang", "Memberi tahu kabar baik"], 1, 0, "相談[そうだん] itu membicarakan masalah untuk minta pendapat. Kalimatnya sengaja menggantung di **けど**, supaya kamu yang menawarkan mendengar."],
+  ["Temanmu ditanya soal film yang baru ditontonnya. Menurutnya filmnya…", "うーん、微妙[びみょう]", ["Halus sekali gambarnya", "Bagus sekali", "Kurang bagus", "Terlalu panjang"], 2, 0, "Arti kamusnya “halus, tipis bedanya”. Di obrolan, 微妙[びみょう] hampir selalu berarti **kurang bagus**, cuma dibilang dengan halus."]
+]</script>
+  <script>
+/* Lima soal contoh, sama dengan halaman masuk aplikasinya (discord_web/src/depan.mjs; penjaganya discord_web/uji/uji.mjs). Semuanya di halaman ini:
+   tidak ada permintaan ke server. 漢字[かな] jadi furigana, **…** tebal. */
+(function () {
+  var S = JSON.parse(document.getElementById("contoh").textContent), kotak = document.getElementById("soal"), ke = 0, nilai = [];
+  var tenang = matchMedia("(prefers-reduced-motion: reduce)"), saklar = document.getElementById("bunyi"), nyala = true, C;
+  /* Bunyi: nada kayu buatan sendiri, hanya sesudah menjawab. Dua nada naik = benar, turun = belum tepat, empat nada = selesai. */
+  var NADA = { benar: [[659.26, 0, .26, .5, 1], [987.77, .085, .42, .5, 1]], salah: [[392, 0, .14, .42, 0], [329.63, .1, .24, .42, 0]],
+    selesai: [[587.33, 0, .24, .42, 1], [783.99, .1, .24, .42, 1], [880, .2, .26, .42, 1], [1174.66, .33, .95, .5, 1]] };
+  function bunyi(apa) {
+    if (!nyala) return;
+    try {
+      C = C || new (window.AudioContext || window.webkitAudioContext)(); if (C.state === "suspended") C.resume();
+      var awal = C.currentTime + .01;
+      NADA[apa].forEach(function (n) { (n[4] ? [[1, 1, 1], [4, .22, .25], [2, .1, .6]] : [[1, 1, 1], [2, .12, .5]]).forEach(function (h) {
+        var o = C.createOscillator(), g = C.createGain(), a = awal + n[1], lama = n[2] * h[2];
+        o.frequency.value = n[0] * h[0]; g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(n[3] * h[1] * .55, a + .004); g.gain.exponentialRampToValueAtTime(.0004, a + lama);
+        o.connect(g).connect(C.destination); o.start(a); o.stop(a + lama + .02);
+      }); });
+    } catch (x) {}
+  }
+  function tulisSaklar() { saklar.textContent = "Bunyi: " + (nyala ? "nyala" : "mati"); saklar.setAttribute("aria-pressed", nyala); }
+  saklar.onclick = function () { nyala = !nyala; tulisSaklar(); bunyi("benar"); }; tulisSaklar();
+  window.bunyiKotabi = bunyi;
+  function E(tag, kelas, isi) { var x = document.createElement(tag); if (kelas) x.className = kelas; [].concat(isi || []).forEach(function (y) { if (y) x.append(y); }); return x; }
+  function jepang(s) {
+    var x = E("span"), a = 0; x.lang = "ja";
+    s.replace(/([々一-龯]+)\[([ぁ-ゖー]+)\]/g, function (semua, k, baca, di) { x.append(s.slice(a, di), E("ruby", "", [k, E("rt", "", baca)])); a = di + semua.length; });
+    x.append(s.slice(a)); return x;
+  }
+  function teks(s) {
+    return s.split("**").map(function (bagian, i) {
+      var isi = [], a = 0;
+      bagian.replace(/(?:[々一-龯]+\[[ぁ-ゖー]+\]|[ぁ-ゖァ-ヺー々一-龯、。（）「」〜？！])+/g, function (j, di) { isi.push(bagian.slice(a, di), jepang(j)); a = di + j.length; });
+      isi.push(bagian.slice(a)); return E(i % 2 ? "b" : "span", "", isi);
+    });
+  }
+  function maju() { var x = E("div", "maju", S.map(function (_, i) { return E("i", nilai[i] == null ? (i === ke ? "kini" : "") : nilai[i] ? "ya" : "no"); })); x.setAttribute("aria-hidden", "true"); return x; }
+  function gabung() { var b = document.querySelector("#buka [data-gabung]"), a = E("a", "btn btn-main", b.textContent); a.href = b.getAttribute("href"); return a; }
+  function janji() { var k = document.querySelector("#buka .skl"); return k && !k.hidden ? E("p", "", k.textContent) : ""; }
+  function tombol(t, kelas, f) { var b = E("button", kelas, t); b.type = "button"; b.onclick = f; return b; }
+  function besar(q) { var n = q[1].replace(/\[[^\]]*\]/g, "").length; return E("div", "besar" + (n > 7 ? " pjg" : n < 4 ? " bsrr" : ""), jepang(q[1])); }
+  function soal(masuk) {
+    var q = S[ke], benar = q[3], garis = maju(), ket = E("p", "awal", "Pilih satu jawaban. Belum perlu akun."), kaki = E("div", "kaki", ket), sudah = false;
+    var kertas = E("div", "kertas", [E("p", "tanya", teks(q[0])), besar(q)]);
+    var pilih = E("div", "pilih" + (q[4] ? " dd" : ""), q[2].map(function (t, i) {
+      var no = E("i", "", String(i + 1)), b; no.setAttribute("aria-hidden", "true");
+      b = tombol([no, q[4] ? jepang(t) : t], "", function () {
+        if (sudah) return; sudah = true;
+        var ya = i === benar, tinggi = kertas.offsetHeight, lanjut = tombol(ke + 1 < S.length ? "Lanjut" : "Lihat hasil", "btn btn-main", function () { ke++; if (ke < S.length) soal(true); else hasil(); }); nilai[ke] = ya;
+        bunyi(ya ? "benar" : "salah");
+        pilih.childNodes.forEach(function (x, j) { x.className = j === benar ? "ya" : j === i ? "no" : "rd"; x.setAttribute("aria-disabled", "true"); });
+        garis.replaceWith(garis = maju()); ket.className = ya ? "ya" : "no"; ket.textContent = ya ? "Benar" : "Belum tepat"; kertas.append(E("p", "arti", teks(q[5]))); kaki.append(lanjut);
+        if (!tenang.matches) { var akhir = kertas.offsetHeight; kertas.style.overflow = "hidden"; kertas.animate([{ height: tinggi + "px", minHeight: 0 }, { height: akhir + "px", minHeight: 0 }], { duration: 240, easing: "cubic-bezier(.2,0,0,1)" }).onfinish = function () { kertas.style.overflow = ""; }; }
+      }); return b;
+    }));
+    ket.setAttribute("role", "status"); if (masuk) { kertas.className += " masuk"; pilih.className += " masuk"; } kotak.replaceChildren(garis, kertas, pilih, kaki);
+  }
+  function hasil() {
+    var n = nilai.filter(Boolean).length; bunyi("selesai"); kotak.replaceChildren(maju(), E("div", "hasil masuk", [E("b", "", n + " dari " + S.length),
+      E("p", "", n === S.length ? "Semuanya benar. Di dalam, soalnya bisa dinaikkan sampai N1." : "Yang belum tepat biasanya hilang lagi kalau tidak diulang. Di Kotabi, soal yang salah kembali sendiri sampai kamu benar."),
+      gabung(), tombol("Ulangi contohnya", "btn btn-ghost", function () { ke = 0; nilai = []; soal(true); }), janji()]));
+  }
+  soal();
+})();
+  </script>
+  </div>
+</section>
+
+<section class="wrap dpi">
+  <div><h2>Kamus</h2><p>Cari dengan bahasa Jepang, huruf Latin, atau bahasa Indonesia. Tiap kata punya kanji, bentuk kerja, dan contoh kalimatnya.</p></div>
+  <div><h2>Kuis</h2><p>Arti, bacaan, pola, sampai tryout JLPT. Yang salah dikumpulkan dan ditanyakan lagi di hari lain.</p></div>
+  <div><h2>Belajar</h2><p>Silabus dari nol sampai N1, satu unit sekali duduk, dengan peta kata mana yang sudah kamu kuasai.</p></div>
+</section>
+
+<div class="wrap">
+<section id="mulai">
+  <div class="section-head">
+    <h2>Masuknya lewat Discord</h2>
+  </div>
+  <div class="langkah">
+    <div><h3>Gabung server Kotabi</h3><p class="muted">Gratis, di HP atau laptop.</p></div>
+    <div><h3>Ikuti Kotabi Gate</h3><p class="muted">Tur singkat di ruang pribadimu<span hidden data-buka>, atau langsung di kotabijp.com</span>. Begitu selesai, semua channel terbuka.</p></div>
+  </div>
+  <a class="btn btn-main" data-gabung style="margin-top:20px" href="https://discord.gg/cxHhQbK275">Gabung gratis di Discord</a>
+  <p class="catatan skl" hidden data-sekalian>Sekali tekan, akunmu sekalian masuk server Kotabi. Gratis, dan bisa keluar kapan saja.</p>
+  <p class="catatan">Di dalam: <span data-angka="kalimat">679 ribu+</span> kalimat dari <span data-angka="episode">1.775</span> episode dan <span data-angka="judul">85</span> judul anime, <span data-angka="kata">11.531</span> kata, <span data-angka="pola">1.197</span> pola. <span data-angka="per">Januari 2027</span>.</p>
+</section>
+
+<section id="faq">
+  <div class="section-head">
+    <h2>Pertanyaan yang sering muncul</h2>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>Kenapa di Discord, bukan aplikasi sendiri?</summary>
+      <div>
+        <p>Belajar bahasa lebih awet kalau ada temannya. Di Discord, kuis, kamus, silabus, dan obrolan ada di satu tempat.</p>
+        <p class="muted">Discord gratis dan bisa dipakai di HP maupun laptop.<span hidden data-buka> Kuis, kamus, dan silabusnya juga bisa dibuka di kotabijp.com, cukup dengan akun Discord-mu.</span></p>
+      </div>
+    </details>
+    <details>
+      <summary>Saya pemula total, bisa ikut?</summary>
+      <div><p>Bisa. Mulai dari unit <strong>Pengenalan</strong> di Silabus. Di situ kamu belajar hiragana dan katakana dulu.</p></div>
+    </details>
+  </div>
+</section>
+
+<details class="lipat">
+  <summary>Ketentuan Membership</summary>
+<section id="ketentuan">
+  <div class="section-head">
+    <span class="label" style="justify-self:start">Ketentuan</span>
+    <h2>Ketentuan Membership</h2>
+    <p class="muted">Sama dengan Ketentuan Membership di channel #membership server Kotabi. Versi di server selalu yang terbaru.</p>
+  </div>
+  <div class="ketentuan">
+<!-- KETENTUAN:MULAI -->
+<p class="kecil">Berlaku untuk pembelian lewat bot Kotabi · versi 5 Januari 2027</p>
+<h3>Pembayaran</h3>
+<ul>
+<li>Bayar hanya ke QRIS yang ditampilkan bot.</li>
+<li>Staff tidak pernah meminta pembayaran lewat DM pribadi.</li>
+<li>Pembayaran ke tempat lain tidak bisa kami proses.</li>
+<li>Akses aktif setelah staff memverifikasi pembayaranmu.</li>
+</ul>
+<h3>Pengembalian dana</h3>
+<ul>
+<li>Setelah akses aktif, uang tidak dikembalikan.<small>Coba dulu gratis: silabus N5 dan tombol <strong>Coba gratis 5 hari</strong>. Untuk kelas, lihat bagian Kelas.</small></li>
+<li>Kalau ada kesalahan teknis, uangmu kembali:</li>
+</ul>
+<ol>
+<li>Bayar dobel atau lebih: kelebihannya dikembalikan.</li>
+<li>Akses belum aktif 3×24 jam karena salah kami: uang kembali penuh.<small>Ajukan ke staff dengan bukti bayar, maks. 30 hari setelah bayar.</small></li>
+</ol>
+<h3>Companion</h3>
+<ul>
+<li>Berhenti kapan saja: cukup tidak memperpanjang.</li>
+<li>Sisa masa aktif tetap berjalan dan tidak bisa diuangkan.</li>
+<li>Kalau harga naik, masa yang sudah dibayar tidak terpengaruh.</li>
+</ul>
+<h3>Patron</h3>
+<ul>
+<li>"Seumur hidup" berarti selama Kotabi beroperasi.</li>
+<li>Semua keuntungan Companion, termasuk fitur baru.</li>
+<li>Fitur hanya diganti kalau ada pengganti yang setara.</li>
+<li>Produk terpisah seperti kelas tidak termasuk.</li>
+</ul>
+<h3>Gangguan bot</h3>
+<ul>
+<li>Bot mati lebih dari 24 jam: masa aktif diperpanjang otomatis.<small>Berlaku untuk member dan trial yang aktif saat bot mati. Sepanjang jedanya, dibulatkan ke atas per hari, maks. 7 hari. Lebih lama dari itu diputuskan pemilik dan diumumkan.</small></li>
+</ul>
+<h3>Pelanggaran</h3>
+<ul>
+<li>Curang ujian, menyalin materi massal, atau melanggar aturan server.</li>
+<li>Akibatnya: akses dicabut tanpa pengembalian dana.</li>
+</ul>
+<h3>Isi Kotabi</h3>
+<ul>
+<li>Dilarang mengambilnya secara otomatis, misalnya dengan skrip.</li>
+<li>Dilarang memakainya untuk melatih atau menguji AI.<small>Berlaku untuk semua orang, di bot, aplikasi, dan web.</small></li>
+</ul>
+<h3>Lain-lain</h3>
+<ul>
+<li>Kotabi membantu belajar, tetapi tidak menjamin lulus JLPT.</li>
+<li>Kotabi berjalan di Discord. Gangguan Discord di luar kendali kami.</li>
+<li>Ketentuan bisa diperbarui dan akan diumumkan di server.<small>Pembelian yang sudah terjadi mengikuti ketentuan saat itu.</small></li>
+<li>Batas fitur gratis (seperti jatah kamus harian) bisa disesuaikan.<small>Perubahannya diumumkan di server lebih dulu. Hak member yang sudah bayar tidak dikurangi selama masa aktifnya.</small></li>
+<li>Kalau layanan berakhir, kamu dikabari minimal 30 hari sebelumnya.<small>Penjualan dihentikan sejak itu; uang yang masuk tidak dikembalikan.</small></li>
+</ul>
+<h3>Kelas</h3>
+<ul>
+<li>Tiap level dibagi beberapa bagian. Bayar per bagian.<small>Satu bagian = 8 sesi live di voice Discord.</small></li>
+<li>Harga perintis (angkatan pertama) terkunci sampai N4 · Bagian 3.<small>Syaratnya: ambil bagian berikutnya begitu pertama kali dibuka. Melewatkannya: kembali ke harga normal. Kelas batal, tes kana, atau cadangan tak naik tidak dihitung.</small></li>
+<li>Usia minimal 16 tahun; di bawah 18 dengan izin orang tua/wali.</li>
+<li>Kursi atas nama satu akun Discord, tak bisa dipindahtangankan.</li>
+<li>Order tanpa bukti bayar dilepas sesudah 60 menit.</li>
+<li>Pembayaran dihitung dari waktu bukti masuk.</li>
+<li>Kelas jalan kalau minimal 3 kursi terbayar saat batas bayar.<small>Kurang dari itu: batal, uang kembali penuh. Sudah dinyatakan jalan: tetap jalan walau ada yang mundur.</small></li>
+<li>N5 · Bagian 1 boleh dari nol; tes kana wajib lulus sebelum sesi 1.<small>Belum lulus: pindah angkatan atau uang kembali penuh.</small></li>
+<li>Garansi: tidak cocok sesudah sesi pertamamu, uang kembali penuh.<small>Ajukan lewat bot paling lambat 24 jam sesudah sesi itu selesai. Sekali per orang, di kelas pertama yang diikuti.</small></li>
+<li>Salah masuk bagian: sampai sesi 2, sensei bisa memindahkanmu gratis.</li>
+<li>Sesi yang batal dari Kotabi diganti dalam 7 hari.<small>Lebih dari 2 sesi batal per bagian: uang sesi itu kembali.</small></li>
+<li>Jam kelas digeser? Diumumkan minimal 7 hari sebelumnya.<small>Tidak bisa ikut jam baru: pindah angkatan atau sisa uang kembali. Kredit penuh kalau diminta sebelum jam baru mulai. Waktu memintanya paling tidak 7 hari sejak diumumkan. Sesudahnya: kredit senilai sisa uang. Berlaku kalau 2 sesi tersisa atau lebih dipindah jamnya.</small></li>
+<li>Kelas tidak direkam. Absen: catatan sesi dan jam tanya, tanpa ganti.</li>
+<li>Pelanggar Aturan Kelas (#membership) dikeluarkan tanpa uang kembali.<small>Rekam, sebar materi, pinjamkan kursi: langsung. Lainnya: bertahap.</small></li>
+<li>Uang kembali diproses paling lambat 3×24 jam.<small>Penuh: di-refund ke sumber pembayaranmu, tanpa biaya. Sampai maks. 7 hari kerja sesudah diproses, tergantung bank. Sebagian/gagal di-refund: ditransfer, biaya transfer kami. Rekening/e-wallet tujuan atas nama pembayar.</small></li>
+<li>Kredit kelas bisa dicairkan kapan saja, kecuali:<small>Kredit jam digeser: sebatas sisa uangnya. Kredit dari garansi yang ditolak: tidak bisa dicairkan.</small></li>
+<li>Harga bagian termasuk Companion selama kelas, kecuali dikeluarkan.</li>
+<li>Lulus bagian: tes akhir di bot + bicara, tulis, mengajar balik.<small>Bicara, tulis, dan mengajar balik dinilai sensei. Kartu lulus memuat kemampuan yang terbukti, mengacu JF Standard.</small></li>
+<li>Kotabi bukan LPK, tidak menyalurkan kerja, bukan sertifikat resmi.</li>
+</ul>
+<h3>Privat</h3>
+<ul>
+<li>Privat = 4 sesi × 60 menit berdua dengan sensei, dibayar di depan.<small>Tawarannya lewat DM bot, untuk satu akun Discord.</small></li>
+<li>Usia dan larangan rekam sama dengan kelas.<small>Companion tidak termasuk.</small></li>
+<li>Pindah jam paling lambat 12 jam sebelumnya.<small>Tidak datang tanpa kabar: sesinya terpakai. Sensei yang batal: sesinya diganti.</small></li>
+<li>Semua sesi dipakai dalam 5 minggu sejak sesi pertama.</li>
+<li>Tidak cocok sesudah sesi pertama: uang kembali penuh.<small>Minta lewat bot paling lambat 24 jam sesudah sesi itu selesai. Selalu di-refund ke sumber pembayaranmu, tidak ditransfer.</small></li>
+</ul>
+<p>Dengan membeli, kamu menyetujui ketentuan ini.</p>
+<p class="kecil">Ada pertanyaan? Hubungi staff.</p>
+<!-- KETENTUAN:SELESAI -->
+  </div>
+</section>
+</details>
+
+<details class="lipat">
+  <summary>Privasi: data apa yang disimpan Kotabi</summary>
+<section id="privasi">
+  <!-- rincian 78be3cdcc234 -->
+  <div class="section-head">
+    <span class="label" style="justify-self:start">Privasi</span>
+    <h2>Data apa yang disimpan Kotabi</h2>
+    <p class="muted">Untuk bot, web, dan aplikasi Kotabi · versi 5 Januari 2027</p>
+  </div>
+  <div class="singkat" id="privasi-singkat">
+    <ul class="titik">
+      <li><b>Yang disimpan:</b> ID dan nama Discord-mu, catatan belajar dan pemakaianmu di bot dan web, saran dan laporan yang kamu kirim, dan data pembelian kalau kamu berlangganan. Dipakai supaya belajarmu berlanjut dan staff bisa membantu kalau ada masalah.</li>
+      <li><b>Yang tidak disimpan:</b> password, nomor kartu, dan isi obrolan biasa, kecuali kata Shiritori dan pesan yang disimpan warga dengan 🔖. Datamu <b>tidak dijual</b> dan tidak dipakai untuk iklan.</li>
+      <li><b>Yang bisa melihat:</b> perkenalan, catatan <code>/log</code>, gelar, hasil acara, leaderboard, dan kuis yang kamu kerjakan di channel tampil ke warga lain dengan namamu. Pemilik dan admin bisa melihat catatan pemakaianmu. Balasan bot yang hanya tampil untukmu juga bisa dilihat pemilik, sampai 24 jam.</li>
+      <li><b>Masuk lewat web:</b> yang dibaca hanya akun Discord-mu dan role-mu di server Kotabi. Password, email, dan pesan pribadimu tidak diminta. Kalau belum jadi warga, akunmu dimasukkan ke server sesudah kamu mengizinkannya. Cookie Kotabi hanya untuk menjaga kamu tetap masuk, tanpa iklan atau pelacak.</li>
+      <li><b>Layanan lain yang dipakai:</b> antara lain Discord, Cloudflare (web dan hitungan pengunjung), YouTube milik Google (pemutar video), AniList (foto anime), dan Trakteer (pembayaran). Masing-masing punya kebijakan privasinya sendiri. <b>Cadangan database</b> disalin ke Cloudflare R2 dalam bentuk terenkripsi.</li>
+      <li><b>Berapa lama dan cara menghapus:</b> catatan pemakaian bot 90 hari, riwayat pencarian kamus 12 bulan, dan sisanya paling lama sampai kamu minta dihapus. Bukti pembelian dan sedikit catatan pengaman tetap disimpan, dan cadangan lama masih memuat datamu sampai 12 bulan.</li>
+    </ul>
+  </div>
+  <p class="rinci">Rinciannya khusus untuk warga<span hidden data-buka>: <a href="/masuk?ke=privasi">masuk untuk membacanya</a></span>. Minta rinciannya, atau minta datamu dihapus, lewat Feedback → Kirim pribadi di server Kotabi (<code>/mulai</code> → Komunitas, pilih Tampilkan namaku). Belum di server? Tanya lewat Instagram <a href="https://instagram.com/kotabijp">@kotabijp</a>.</p>
+  <p class="kecil">Kebijakan ini bisa diperbarui dan akan diumumkan di server.</p>
+</section>
+</details>
+
+<details class="lipat">
+  <summary>Privasi media sosial Kotabi</summary>
+<section id="privasi-sosial">
+  <div class="section-head">
+    <h2>Privasi media sosial</h2>
+    <p class="muted">versi 27 Desember 2026</p>
+  </div>
+  <p>Kotabi membaca komentar dan angka di postingan media sosialnya, juga postingan publik akun lain, untuk membalas dan membuat konten yang lebih berguna.</p>
+  <p>Komentar dicatat beserta nomor, waktu, dan jumlah sukanya, tanpa nama akun. Catatannya ikut hilang paling lama 30 hari sesudah komentarnya dihapus. Tidak dijual dan tidak dipakai untuk iklan.</p>
+  <p>Ada pertanyaan, atau mau datamu dihapus? Kirim pesan ke Instagram <a href="https://instagram.com/kotabijp">@kotabijp</a>.</p>
+  <p class="kecil">Diolah dengan bantuan layanan awan dan AI. Bagian YouTube memakai YouTube API Services: <a href="https://www.youtube.com/t/terms">Ketentuan YouTube</a> dan <a href="https://www.google.com/policies/privacy">Kebijakan Privasi Google</a> juga berlaku, dan aksesnya bisa dicabut di <a href="https://security.google.com/settings/security/permissions">setelan keamanan Google</a>.</p>
+</section>
+</details>
+
+<section style="padding-top:8px">
+  <div class="dukung" id="dukung">
+    <div>
+      <h3>Suka Kotabi? Bantu biar terus jalan.</h3>
+      <p class="muted">Dukunganmu dipakai untuk biaya server dan pengembangan kamus, kuis, dan silabus. Sukarela, bukan pembelian Member.</p>
+    </div>
+    <a class="btn btn-ghost" href="https://trakteer.id/kotabijp" rel="noopener">Dukung lewat Trakteer</a>
+  </div>
+</section>
+</div>
+
+<footer class="wrap">
+  <div class="sosmed">
+    <a href="https://instagram.com/kotabijp">Instagram</a>
+    <a href="https://tiktok.com/@kotabijp">TikTok</a>
+    <a href="https://youtube.com/@kotabijp">YouTube</a>
+    <a href="https://threads.com/@kotabijp">Threads</a>
+    <a href="https://facebook.com/kotabijp">Facebook</a>
+    <a href="https://x.com/kotabijp">X</a>
+  </div>
+  <p>Kotabi tidak berafiliasi dengan studio atau pemegang hak anime mana pun. Kutipan dialog dipakai sebatas untuk belajar, selalu dengan judul dan episode sumbernya.</p>
+  <p class="bwh"><a href="#ketentuan">Ketentuan Membership</a><a href="#privasi">Privasi</a><a href="#privasi-sosial">Privasi media sosial</a><a href="#dukung">Dukung Kotabi</a></p>
+  <p>© 2027 Kotabi.</p>
+</footer>
+</main>
+
+<script>
+/* Link bio tiap platform menuju web dengan ?dari=…; tombol "Gabung" memakai link undangan platform itu,
+   supaya jumlah anggota per platform tetap terlihat di Discord. Tanpa ?dari=: link web bawaan. */
+(function () {
+  var UNDANGAN = { ig: "kvgwzvt7PR", tiktok: "CZkwrBkhVW", yt: "cpPGZEJsv3", threads: "QAjAM4QBj9",
+                   fb: "yCAxjQBV2z", x: "BqsnuC6n48" };
+  var dari = new URLSearchParams(window.location.search).get("dari");
+  var kode = dari && Object.prototype.hasOwnProperty.call(UNDANGAN, dari) ? UNDANGAN[dari] : null;
+  if (!kode) return;
+  document.querySelectorAll('a[href^="https://discord.gg/"]').forEach(function (a) {
+    a.href = "https://discord.gg/" + kode;
+  });
+  // Tombolnya sudah diganti Worker jadi Masuk (kotabi-bot#930).
+  document.querySelectorAll('a[href="/masuk?ikut=1"]').forEach(function (a) { a.href = "/masuk?ikut=1&dari=" + dari; });
+})();
+</script>
+<script>
+/* Ketentuan dan Privasi terlipat: alamat #ketentuan / #privasi / #privasi-sosial (juga dari Developer Portal) membuka lipatannya,
+   dan semua lipatan terbuka saat dicetak. */
+function bukaDariAlamat() {
+  var s = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  var d = s && s.closest('details');
+  if (d) { d.open = true; d.scrollIntoView(); }
+}
+addEventListener('hashchange', bukaDariAlamat);
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (a && a.hash === location.hash) setTimeout(bukaDariAlamat);
+});
+bukaDariAlamat();
+addEventListener('beforeprint', function () {
+  document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+});
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "86a72757aa834c2985f1e76b14a77073"}'></script>
+</body>
+</html>
